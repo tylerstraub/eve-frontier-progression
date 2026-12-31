@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "cycle": 8,
+  "version": "1.0.0",
+  "snapshot": "cycle-8-community-1",
+  "name": "Frontier Progression",
+  "description": "Unofficial EVE Frontier Cycle 8 production and fleet reference",
+  "evidence": {
+    "snapshot": "cycle-8-community-1",
+    "baseline": 3873431,
+    "compared": 3879321,
+    "scope": "Offline reference grades. Quantities and timing are planning estimates. No live access or server checks.",
+    "materials": "Supplied properties affect input checks and density. Output properties and recovery rates stay at reference values."
+  },
+  "counts": {
+    "items": 239,
+    "recipes": 196,
+    "links": 347,
+    "candidates": 1285,
+    "inputs": 503,
+    "outputs": 299,
+    "designs": 60,
+    "gradeChecks": 31,
+    "products": 192,
+    "external": 38,
+    "facilities": 7
+  },
+  "referenceSha256": "0e6830df3808a6c74a4e9f8d6379edf9f39869b3993b9e5d5270a50381e09b7c",
+  "links": {
+    "planner": "https://tylerstraub.github.io/eve-frontier-progression/",
+    "agents": "https://tylerstraub.github.io/eve-frontier-progression/#agents",
+    "repository": "https://github.com/tylerstraub/eve-frontier-progression",
+    "guide": "https://tylerstraub.github.io/eve-frontier-progression/docs/AGENT.md",
+    "playbook": "https://tylerstraub.github.io/eve-frontier-progression/docs/PLAYBOOK.md",
+    "method": "https://tylerstraub.github.io/eve-frontier-progression/docs/METHOD.md",
+    "inputs": "https://tylerstraub.github.io/eve-frontier-progression/schema/inputs.json",
+    "example": "https://tylerstraub.github.io/eve-frontier-progression/examples/deep-safe.json",
+    "orders": "https://tylerstraub.github.io/eve-frontier-progression/examples/orders.json",
+    "bundle": "https://github.com/tylerstraub/eve-frontier-progression/releases/download/v1.0.0/frontier-progression-agents.zip",
+    "checksums": "https://github.com/tylerstraub/eve-frontier-progression/releases/download/v1.0.0/SHA256SUMS"
+  },
+  "resources": {
+    "items": {
+      "url": "https://tylerstraub.github.io/eve-frontier-progression/agent/items.json",
+      "description": "Look up a product, producer, module or external input by type ID.",
+      "bytes": 210744,
+      "sha256": "c503b9ea7a699d8c88530b22bc5dfbd896484843165c30a6a2e3dd9807dfbc7e"
+    },
+    "recipes": {
+      "url": "https://tylerstraub.github.io/eve-frontier-progression/agent/recipes.json",
+      "description": "Read job requirements, alternative inputs, yields, seconds per run and caps by producer.",
+      "bytes": 181879,
+      "sha256": "51d2c18c92552b8ff513751cd23b534dcac26ff1f901b404b84e993f9d8ca026"
+    },
+    "graph": {
+      "url": "https://tylerstraub.github.io/eve-frontier-progression/agent/graph.json",
+      "description": "Follow producer, ingredient and output edges. Cycles need an initial supply.",
+      "bytes": 303148,
+      "sha256": "7df64416d877b63d8c315b4df7b9d479e2058307fe3330e32f01cfd3e48c31aa"
+    },
+    "guide": {
+      "url": "https://tylerstraub.github.io/eve-frontier-progression/agent/guide.json",
+      "description": "Resolve metric IDs and grade checks. Read comparisons, decision notes, objectives and example orders.",
+      "bytes": 89334,
+      "sha256": "4ae64e7ae902c74595c1a9374f9dacc7818a9dc0a533ba12e0d45d7d10b30b28"
+    },
+    "layouts": {
+      "url": "https://tylerstraub.github.io/eve-frontier-progression/agent/layouts.json",
+      "description": "Inspect per-role assemblies, the first workshop extension and four independent example rosters.",
+      "bytes": 365069,
+      "sha256": "e77b78a37f550b977f58a60472f80ee59d14a5fa4cce9ca3269325302b98ef33"
+    },
+    "supply": {
+      "url": "https://tylerstraub.github.io/eve-frontier-progression/agent/supply.json",
+      "description": "Find minimal outside input sets with all producers available. Quantities, grades and travel are separate.",
+      "bytes": 203511,
+      "sha256": "8b710366c2aaaa6b8b58044d96648b677be5acb8ba76254dd40ca5f0cdc5905a"
+    }
+  },
+  "use": [
+    "Read only the resources needed. Check cycle, snapshot and version. Fetch the release bundle for exact offline replay.",
+    "Use numeric type IDs. items.items[id].linked holds job IDs. recipes.recipes[id].facilities maps producers to run caps.",
+    "Choose one producer and one ingredient per slot. All slots are required. Outputs share a run. Overlap needs a grade check.",
+    "Continuous quantities use kg and discrete quantities use units. Volume inputs use cubic metres. Times use seconds.",
+    "Separate ships, anchored sites, reserves, access and freight. Presets are hypothetical. No live access is provided.",
+    "Distinguish direct coverage, input feasibility, delivery, repeat ceilings and failure exposure. Name assumptions and in-game checks.",
+    "Cite the snapshot, relevant type, job and slot IDs. Use the agent guide for command examples and blocked results."
+  ],
+  "example": {
+    "question": "Which outside inputs are indispensable for one R50?",
+    "type": 97360,
+    "answer": "Catalytic Dust is common to all 65 minimal input sets. One reference route uses 120 Dust and 522 Adamant.",
+    "url": "https://tylerstraub.github.io/eve-frontier-progression/#supply/97360",
+    "command": "node progression supply 97360 --pick 1 --network examples/deep-safe.json"
+  }
+}

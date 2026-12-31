@@ -1,0 +1,41 @@
+{
+  "preset": "field",
+  "sites": [
+    {
+      "id": "workshop",
+      "name": "Field workshop",
+      "role": "industry",
+      "level": 0,
+      "zone": "safe",
+      "online": true,
+      "send": true,
+      "receive": true,
+      "stock": {},
+      "reserve": {}
+    },
+    {
+      "id": "miner",
+      "name": "Rock miner",
+      "role": "mining",
+      "level": 0,
+      "zone": "belt",
+      "online": true,
+      "send": true,
+      "receive": true,
+      "stock": {},
+      "reserve": {}
+    }
+  ],
+  "carrier": "miner",
+  "source": "workshop",
+  "ore": "miner",
+  "crude": "workshop",
+  "destination": "workshop",
+  "localSeconds": 45,
+  "remoteSeconds": 600,
+  "staged": true,
+  "blocked": [],
+  "assign": {},
+  "haulers": {},
+  "tripSeconds": {}
+}

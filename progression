@@ -1,0 +1,279 @@
+#!/usr/bin/env node
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const root=__dirname;
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const help=`Frontier Progression · Cycle 8 · Offline JSON
+  ./progression status | verify | schema | manual | guide | catalogue | scenarios | groups | designs | templates
+  ./progression coverage [--network FILE | --owned ID,ID | --profile FILE]
+  ./progression supply [TYPE | --scenario KEY | --order | --all] [--network FILE | --owned ID,ID]
+                       [--only ID,ID | --without ID,ID] [--pick N]
+  ./progression networks | network [PRESET] [--network FILE]
+  ./progression commission [annex|outpost|shops|deep|resilient] [--from field | --network FILE] [--brief]
+  ./progression commission design --role ROLE --level N [--refit SITE] [--network FILE]
+  ./progression roster [--network FILE]       sites, capabilities and exposure
+  ./progression shift [TYPE] [--network FILE] [--orders FILE | --count N --interval SECONDS] [--rank]
+  ./progression dispatch [TYPE] [--network FILE] [--scenario KEY] [--ore]
+  ./progression expand [TYPE] [--network FILE] [--scenario KEY] [--hours N]
+  ./progression upgrade SITE [--role ROLE] [--level N] [--network FILE]
+  ./progression search WORDS... [--all]        published types by default
+  ./progression item TYPE | sources TYPE | unlocks FACILITY [--owned ID,ID]
+  ./progression graph | trace TYPE [--quantity N] [--network FILE] [--config FILE] [--ore]
+  ./progression recipe ID | preview ID [--runs N] [--config FILE]
+  ./progression plan TYPE [--quantity N] [--config FILE] [--ore]
+  ./progression factory --scenario basket [--hours N] [--config FILE]
+  ./progression compare GROUP [--sort KEY] [--basis base|blend] [--direction min|max]
+  ./progression recover TYPE [--quantity N]    compare recovery routes and coproducts
+  ./progression build ROLE [--level 0..3] [--config FILE]
+  ./progression missing ROLE [--level 0..3] [--template ID | --profile FILE]
+  ./progression fit TYPE --template ID          test one additional interior module
+  ./progression import FILE [FILE]             inventory report or local profile
+  ./progression thermal --config FILE          constant-load estimate
+  ./progression property ID | trait ID | template ID | gates TYPE
+Use an exact unambiguous name or numeric type ID. Quote names containing spaces.
+Use --scenario KEY or --config FILE with targets for a basket. --profile FILE sets
+stock and facilities. --template ID assumes the fitted producers of a local template.
+Add --compact for single-line JSON. Details and examples in docs/AGENT.md.`;
+
+function main() {
+  const args=process.argv.slice(2), cmd=args.shift();
+  if(!cmd||['--help','-h','help'].includes(cmd))return console.log(help);
+  const options={},pos=[];
+  const switches=['brief','all','compact','ore','order','rank'];
+  for(let i=0;i<args.length;i++) {
+    const x=args[i];
+    if(!x.startsWith('--')){pos.push(x);continue;}
+    const flag=x.slice(2);
+    if(![...switches,'refit','from','role','network','config','profile','template','scenario','quantity','runs','level','sort','basis','direction','hours','owned','only','without','pick','orders','count','interval'].includes(flag))
+      throw Error('Unknown flag '+x);
+    if(flag in options)throw Error('Repeated flag '+x);
+    if(switches.includes(flag)) options[flag]=true;
+    else if(args[i+1]&&!args[i+1].startsWith('--'))options[flag]=args[++i];
+    else throw Error('Missing value for '+x);
+  }
+  const common='config profile template ore';
+  const series=common+' scenario quantity';
+  const fleetSeries='config network scenario quantity ore';
+  const accepted={
+    supply:'network owned profile template scenario order quantity all only without pick',
+    network:'network',roster:'network',coverage:'owned profile template network config',
+    shift:fleetSeries+' orders count interval rank',
+    commission:'network from brief role refit level ore config',dispatch:fleetSeries,expand:fleetSeries+' hours',
+    upgrade:'network role level',search:'all',unlocks:'owned',gates:common,fit:'template',
+    preview:'config runs',trace:series+' network',plan:series,factory:series+' hours',
+    compare:'sort basis direction',recover:'quantity',
+    build:common+' level',missing:common+' level',thermal:'config'
+  };
+  const allowed=new Set(['compact',...(Object.hasOwn(accepted,cmd)?accepted[cmd].split(' '):[])]);
+  for(const key in options)if(!allowed.has(key))throw Error('Unsupported flag --'+key+' for '+cmd);
+  if(options.quantity!=null&&!pos.length)throw Error('Give a type for --quantity');
+  if(pos.length&&['status','verify','catalogue','schema','manual','networks','coverage','roster','guide','groups','scenarios','graph','templates','designs','thermal'].includes(cmd))
+    throw Error('Unexpected argument for '+cmd);
+  if(cmd==='network'&&pos.length&&options.network)throw Error('Choose a preset or --network');
+  if(options.network&&(options.template||options.profile||options.owned))throw Error('Use one source for installed equipment');
+  if(options.owned&&(options.template||options.profile||options.config))throw Error('Use one source for installed equipment');
+  if(cmd==='commission'&&pos[0]!=='design'&&(options.role||options.level||options.refit))throw Error('Use commission design with role, level or refit');
+  const d=require('./src/model')();
+  const e=require('./src/engine')(d),a=require('./src/analysis')(d,e);
+  const evidence=d.evidence,{compared}=evidence;
+  function response(result) {
+    if(result===undefined)throw Error('No record for this key');
+    console.log(JSON.stringify({schema:d.schema,cycle:d.cycle,evidence,result},null,options.compact?0:2));
+  }
+  const one=pos.join(' ').trim();
+  const type=()=>e.resolve(one);
+  const take=(table,id)=>Object.hasOwn(table,id)?table[id]:undefined;
+  const suppliedConfig=options.config?read(options.config):{};
+  if(!suppliedConfig||typeof suppliedConfig!=='object'||Array.isArray(suppliedConfig))throw Error('Expected a JSON configuration object');
+  if(suppliedConfig.network)throw Error('Pass fleet exports using --network');
+  const config=Object.hasOwn(suppliedConfig,'config')?suppliedConfig.config:suppliedConfig;
+  if(!config||typeof config!=='object'||Array.isArray(config))throw Error('Expected a configuration map');
+  if('cycle' in config&&config.cycle!==d.cycle)throw Error('Wrong cycle for this configuration');
+  if('schema' in config&&config.schema!==d.schema)throw Error('Unsupported configuration schema');
+  if('build' in config&&config.build!==compared)throw Error('Review this configuration against the current release');
+  if(!['thermal'].includes(cmd)){
+    const accepted=new Set(['facilities','stock','fitted','points','choices','routes','producers','mode',
+      'profile','bootstrap','install','overhead','targets','hours','schema','cycle','build','bays']);
+    for(const field of Object.keys(config))if(!accepted.has(field))throw Error('Unknown configuration field '+field);
+  }
+  let profile={};
+  if(options.template){const t=a.template(options.template);profile={facilities:t.facilities,fitted:t.fitted};}
+  if(options.profile) {
+    if(options.template)throw Error('Choose one profile source');
+    const input=read(options.profile);
+    profile=a.importProfile(input.result?.profile??(typeof input.profile==='object'?input.profile:input)).profile;
+  }
+  const scenario=options.scenario?take(d.scenarios,options.scenario):null;
+  if(options.scenario&&!scenario)throw Error('Unknown scenario');
+  const cfg={...scenario?.[2],...config,...profile};
+  if(options.ore)cfg.mode='ore';
+  const fl=require('./src/fleet')(d,e,a);
+  const requested=options.network?read(options.network):null;
+  const spec=requested?.result??requested;
+  if(options.network&&(!spec||typeof spec!=='object'))throw Error('Expected a network object');
+  for(const h of [requested,spec])if(options.network&&((h.cycle!=null&&h.cycle!==d.cycle)||
+      (h.schema!=null&&h.schema!==d.schema)||(h.build!=null&&h.build!==compared)))
+    throw Error('Review the imported network version');
+  if(spec?.network){
+    fl.policy(spec.config);
+    if(spec.targets!==undefined)e.options({stock:spec.targets});
+    if(spec.orders!==undefined)require('./src/shift')(d,e,fl).validate(fl.validate(spec.network),spec.orders);
+  }
+  if(['commission','dispatch','expand','shift'].includes(cmd)||cmd==='trace'&&spec){
+    if(['facilities','stock','fitted','install','bootstrap','bays'].some(k=>Object.hasOwn(config,k)))
+      throw Error('Use per-site equipment and stock in --network');
+  }
+  const network=()=>spec?fl.validate(spec.network??spec):fl.preset();
+  const level=Number(options.level??3);
+  const num=(key,def)=>Number(options[key]??def);
+  function targets() {
+    if(one&&scenario)throw Error('Choose a scenario or a type');
+    if(one)return {[type()]:num('quantity',1)};
+    return config.targets??scenario?.[1]??{};
+  }
+  switch(cmd) {
+    case 'status':return response({counts:d.counts,designs:d.designs.length,review:evidence,
+      limitations:['No live access','Reference yields and output properties','Examples assume inventory access and installation','Timing excludes acquisition and commissioning']});
+    case 'verify':return response(require('./tools/verify')(d,e,a));
+    case 'catalogue':return response(d);
+    case 'coverage':{
+      if(!spec)e.options(cfg);
+      const owned=options.owned?options.owned.split(',').map(e.resolve):spec?Object.keys(fl.inspect(network()).providers).map(Number):
+        Object.keys(cfg.facilities??e.base).map(Number).filter(f=>(cfg.facilities??e.base)[f]>0);
+      return response(e.coverage(owned));
+    }
+    case 'supply':{
+      if([one,scenario,options.order,options.all].filter(Boolean).length>1)throw Error('Choose a type, a scenario, the saved order or all products');
+      if(options.quantity&&!options.pick)throw Error('Use --pick for a quantity estimate');
+      if(options.only&&options.without)throw Error('Use --only or --without');
+      const s=require('./src/supply')(d,e);
+      const supplied=options.only||options.without;
+      const selected=supplied&&supplied!=='none'?supplied.split(',').map(e.resolve):[];
+      if(selected.some(id=>!s.external.includes(id)))throw Error('Select from the published external input IDs in supply.impact');
+      const sources=options.only?selected:s.external.filter(i=>!selected.includes(i));
+      const owned=options.owned?options.owned.split(',').map(e.resolve):
+        options.template||options.profile?Object.keys(profile.facilities||{}).map(Number).filter(f=>profile.facilities[f]>0):s.facilities;
+      const providers=spec?fl.inspect(network()).providers:null;
+      const order=options.order?spec?.targets:targets();
+      if(options.order&&(!order||!Object.keys(order).length))throw Error('Use --network with a saved order');
+      if(options.order)e.options({stock:order});
+      const wanted=options.all?s.products:Object.keys(order).map(Number).filter(i=>order[i]>0);
+      if(one&&!wanted.length)throw Error('Choose a positive quantity');
+      const result=s.report({providers,owned,sources,targets:wanted});
+      if(options.pick)result.example=s.example(result,Number(options.pick),order);
+      return response(result);
+    }
+    case 'networks':return response(fl.phases);
+    case 'network':return response(spec?network():fl.preset(one||'deep'));
+    case 'commission':{
+      if(options.from&&spec)throw Error('Choose a starting example or a supplied network');
+      if(options.profile||options.template||options.scenario)throw Error('Use --network or --from for construction');
+      const cm=require('./src/commission')(d,e,a,fl);
+      const start=spec?network():fl.preset(options.from||'field');
+      const result=cm.plan(start,one||'shops',{...spec?.config,...cfg,role:options.role,level:num('level',2),refit:options.refit});
+      if(options.brief){
+        result.steps=result.steps.map(({production,provided,surplus,shipments,routes,...step})=>step);
+        delete result.after;delete result.layouts;
+      }
+      return response(result);
+    }
+    case 'roster':{
+      const {sites,exposure,providers,products}=fl.inspect(network());
+      return response({sites,exposure,providers,products});
+    }
+    case 'expand':case 'dispatch':case 'shift':{
+      if(options.profile||options.template)throw Error('Use per-site records in --network');
+      const net=network();
+      const phase=fl.phases.find(p=>p.key===net.preset);
+      const defaults=d.scenarios[phase?.scenario||'basket'];
+      const supplied=one||scenario||config.targets;
+      const saved=!supplied&&spec?.targets;
+      const orders=supplied?targets():saved||defaults[1];
+      const baseConfig={mode:phase?.key==='field'?'refined':'ore',...(!supplied&&!saved?defaults[2]:{}),...spec?.config};
+      if(cmd==='shift'){
+        const sh=require('./src/shift')(d,e,fl);
+        const savedList=spec?.orders&&!one&&!scenario&&!options.config&&!options.count&&!options.interval;
+        if(options.orders&&(one||scenario||options.count||options.interval||options.config||options.ore))
+          throw Error('Choose an order list or one order to repeat');
+        if(savedList&&options.ore&&!options.orders)throw Error('Set input modes per order or specify a repeat count');
+        const {targets:omitTargets,cycle,build,schema,hours,...policy}={...baseConfig,...cfg};
+        const list=options.orders?read(options.orders):savedList?spec.orders:
+          sh.repeat(net,orders,policy,num('count',3),num('interval',0));
+        const shift=sh.plan(net,list);
+        if(options.rank)shift.priorities=sh.rank(net,list);
+        return response(shift);
+      }
+      if(cmd==='expand')return response(fl.alternatives(net,orders,{...baseConfig,...cfg},num('hours',config.hours??spec?.hours??1)));
+      return response(fl.dispatch(net,orders,{...baseConfig,...cfg}));
+    }
+    case 'upgrade':{
+      const site=network().sites.find(t=>t.id===one);
+      if(!site||site.role==='custom'&&!options.role)throw Error('Choose a site and supply --role for a custom assembly');
+      return response(fl.upgrade(site,options.role||site.role,options.level?level:Math.min(3,site.level+1)));
+    }
+    case 'schema':return response(read(path.join(root,'schema/inputs.json')));
+    case 'manual':return response({markdown:fs.readFileSync(path.join(root,'docs/PLAYBOOK.md'),'utf8')});
+    case 'guide':return response({milestones:d.milestones,notes:d.notes,references:d.references});
+    case 'scenarios':return response(d.scenarios);
+    case 'groups':return response(a.groups);
+    case 'search':return response(e.search(one,!!options.all).map(i=>({id:i.id,name:i.name,category:i.category,family:i.family,published:i.published,recipes:i.linked})));
+    case 'item':{const id=type();return response({...d.items[id],note:d.notes[id],sample:a.sample(id)});}
+    case 'sources':return response(a.source(type()));
+    case 'gates':return response(a.gates(type(),cfg));
+    case 'fit':{
+      if(!options.template)throw Error('Specify --template ID');
+      const f=require('./src/fitting')(d);
+      return response(f.fit(f.template(options.template),type()));
+    }
+    case 'unlocks':return response(e.unlocks(type(),options.owned?.split(',').map(e.resolve)??[]));
+    case 'recipe':return response(take(d.recipes,one));
+    case 'property':return response(take(d.properties,one));
+    case 'trait':return response(take(d.traits,one));
+    case 'preview':return response(e.preview(Number(one),cfg,num('runs',1)));
+    case 'graph':return response(require('./src/trace')(d).catalogue());
+    case 'trace':{
+      if(spec){
+        if(options.profile||options.template)throw Error('Use per-site records in --network');
+        const order=one||scenario||config.targets?targets():spec.targets;
+        if(!order)throw Error('Give a type, scenario or network order to trace');
+        return response(fl.trace(network(),order,{mode:network().preset==='field'?'refined':'ore',...spec.config,...cfg}));
+      }
+      return response(require('./src/trace')(d).selected(e.plan(targets(),cfg)));
+    }
+    case 'plan':return response(e.plan(targets(),cfg));
+    case 'factory':return response(e.factory(targets(),cfg,num('hours',config.hours??1)));
+    case 'compare':return response(a.compare(one,options.sort,options.basis,options.direction));
+    case 'recover':return response(require('./src/recovery')(d,e).compare(type(),num('quantity',1)));
+    case 'templates':return response(Object.values(d.templates).map(t=>({id:t.template,name:t.name})));
+    case 'template':return response({...a.template(one),layout:d.templates[one]});
+    case 'designs':return response(d.designs.map(({role,title,level,tier,test,stationary})=>({role,title,level,tier,test,stationary})));
+    case 'build':{
+      const s=a.design(one,level),p=e.plan(s.targets,cfg);
+      return response({design:s,screen:a.evaluate(s,id=>p.targets[id].props),production:p});
+    }
+    case 'missing':{
+      if(!cfg.fitted)throw Error('Choose --template ID, --profile FILE or a config with fitted counts');
+      const s=a.design(one,level),diff=a.missing(s,cfg.fitted);
+      return response({...diff,production:Object.keys(diff.needed).length?e.plan(diff.needed,cfg):null});
+    }
+    case 'import':{
+      if(pos.length<1||pos.length>2)throw Error('Use one or two report paths');
+      const profile={},warnings=[];
+      for(const f of pos) {
+        const parsed=a.importProfile(read(f));
+        for(const key in parsed.profile) {
+          if(profile[key])throw Error('Overlapping reports for '+key);
+          profile[key]=parsed.profile[key];
+        }
+        warnings.push(...parsed.warnings);
+      }
+      return response({profile,warnings});
+    }
+    case 'thermal':return response(a.heat(config));
+    default: throw Error('Unknown command. See ./progression help');
+  }
+}
+try{main();}catch(err){
+  console.error(JSON.stringify({error:err.message}));
+  process.exitCode=1;
+}

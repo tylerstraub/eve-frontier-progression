@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+/agent/*.json linguist-generated=true
+/agent.json linguist-generated=true
+/docs/INDEX.md linguist-generated=true
+/docs/JOBS.md linguist-generated=true
+/web/playbook.js linguist-generated=true

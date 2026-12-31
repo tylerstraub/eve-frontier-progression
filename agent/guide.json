@@ -1,0 +1,1403 @@
+{
+  "schema": 1,
+  "cycle": 8,
+  "version": "1.0.0",
+  "snapshot": "cycle-8-community-1",
+  "properties": {
+    "4": {"prop":4,"name":"density","aggregation":"volume_weighted"},
+    "5": {"prop":5,"name":"specific heat","aggregation":"weighted_average"},
+    "7": {"prop":7,"name":"liquidus","aggregation":"weighted_average"},
+    "8": {"prop":8,"name":"hardness","aggregation":"weighted_average"},
+    "9": {"prop":9,"name":"thermal conductivity","aggregation":"weighted_average"},
+    "10": {"prop":10,"name":"electrical conductivity","aggregation":"weighted_average"},
+    "11": {"prop":11,"name":"band gap","aggregation":"weighted_average"},
+    "12": {"prop":12,"name":"emissivity","aggregation":"weighted_average"},
+    "14": {"prop":14,"name":"catalytic activity","aggregation":"weighted_average"},
+    "15": {"prop":15,"name":"compute substrate","aggregation":"weighted_average"},
+    "19": {"prop":19,"name":"thermal expansion","aggregation":"weighted_average"},
+    "80": {"prop":80,"name":"crystallinity","aggregation":"weighted_average"},
+    "82": {"prop":82,"name":"solidus or first transition","aggregation":"weighted_average"},
+    "83": {"prop":83,"name":"solar absorptance","aggregation":"weighted_average"},
+    "114": {"prop":114,"name":"repair amount","aggregation":"weighted_average","attribute":83},
+    "137": {"prop":137,"name":"oxidizing power","aggregation":"weighted_average"},
+    "142": {"prop":142,"name":"builtMass","aggregation":"weighted_average","attribute":4},
+    "179": {"prop":179,"name":"capacitor need","aggregation":"weighted_average","attribute":6},
+    "180": {"prop":180,"name":"range","aggregation":"weighted_average","attribute":54},
+    "182": {"prop":182,"name":"cycle time","aggregation":"weighted_average","attribute":73},
+    "183": {"prop":183,"name":"mining amount","aggregation":"weighted_average","attribute":77},
+    "184": {"prop":184,"name":"cooldown","aggregation":"weighted_average","attribute":669},
+    "185": {"prop":185,"name":"mining efficiency","aggregation":"weighted_average","attribute":5803},
+    "188": {"prop":188,"name":"fuel capacity","aggregation":"weighted_average","attribute":5679},
+    "189": {"prop":189,"name":"EM signature reduction","aggregation":"weighted_average","attribute":6305},
+    "198": {"prop":198,"name":"fuel response knee","aggregation":"weighted_average","attribute":6413},
+    "199": {"prop":199,"name":"fuel response reach","aggregation":"weighted_average","attribute":6415},
+    "200": {"prop":200,"name":"power output","aggregation":"weighted_average","attribute":11},
+    "206": {"prop":206,"name":"power draw","aggregation":"weighted_average","attribute":30},
+    "212": {"prop":212,"name":"thermal damage","aggregation":"weighted_average","attribute":118},
+    "213": {"prop":213,"name":"volatility chance","aggregation":"weighted_average","attribute":783},
+    "214": {"prop":214,"name":"volatility damage","aggregation":"weighted_average","attribute":784},
+    "215": {"prop":215,"name":"hp (lens structure)","aggregation":"weighted_average","attribute":9},
+    "217": {"prop":217,"name":"beam tick multiplier","aggregation":"weighted_average","attribute":3161},
+    "218": {"prop":218,"name":"yield multiplier","aggregation":"weighted_average","attribute":782},
+    "219": {"prop":219,"name":"kinetic damage","aggregation":"weighted_average","attribute":117},
+    "230": {"prop":230,"name":"parity","aggregation":"min"},
+    "232": {"prop":232,"name":"fluid viscosity","aggregation":"weighted_average"},
+    "233": {"prop":233,"name":"capacitor capacity","aggregation":"weighted_average","attribute":6417},
+    "234": {"prop":234,"name":"structure HP bonus","aggregation":"weighted_average","attribute":2688},
+    "257": {"prop":257,"name":"loadRating","aggregation":"weighted_average","attribute":6608},
+    "258": {"prop":258,"name":"non-locality","aggregation":"min"},
+    "259": {"prop":259,"name":"heat tolerance","aggregation":"weighted_average"},
+    "260": {"prop":260,"name":"feralization tolerance","aggregation":"weighted_average"},
+    "261": {"prop":261,"name":"trauma capacity","aggregation":"weighted_average"},
+    "262": {"prop":262,"name":"temporal drift tolerance","aggregation":"weighted_average"},
+    "270": {"prop":270,"name":"leap boost add","aggregation":"weighted_average","attribute":6560},
+    "271": {"prop":271,"name":"anchor power per kilotonne","aggregation":"weighted_average","attribute":6616},
+    "274": {"prop":274,"name":"analyzer penetration","aggregation":"weighted_average","attribute":6619},
+    "275": {"prop":275,"name":"analysis rate","aggregation":"weighted_average","attribute":6621},
+    "276": {"prop":276,"name":"Quench heat rejection","aggregation":"weighted_average","attribute":6638},
+    "279": {"prop":279,"name":"capacitor self-discharge","aggregation":"weighted_average","attribute":6641}
+  },
+  "attributes": {
+    "4": {"attribute":4,"name":"mass","unit_name":"Mass"},
+    "6": {"attribute":6,"name":"energyUsage","unit_name":"Megajoule"},
+    "9": {"attribute":9,"name":"hp","unit_name":"Hitpoints"},
+    "11": {"attribute":11,"name":"powerOutput","unit_name":"MegaWatts"},
+    "30": {"attribute":30,"name":"powerDraw","unit_name":"MegaWatts"},
+    "54": {"attribute":54,"name":"maxRange","unit_name":"Length"},
+    "73": {"attribute":73,"name":"duration","unit_name":"Milliseconds"},
+    "77": {"attribute":77,"name":"miningAmount","unit_name":"Volume"},
+    "83": {"attribute":83,"name":"structureDamageAmount","unit_name":"Hitpoints"},
+    "117": {"attribute":117,"name":"kineticDamage","unit_name":"Hitpoints"},
+    "118": {"attribute":118,"name":"thermalDamage","unit_name":"Hitpoints"},
+    "669": {"attribute":669,"name":"moduleReactivationDelay","unit_name":"Milliseconds"},
+    "782": {"attribute":782,"name":"specializationAsteroidYieldMultiplier","unit_name":"Multiplier"},
+    "783": {"attribute":783,"name":"crystalVolatilityChance","unit_name":"Absolute Percent"},
+    "784": {"attribute":784,"name":"crystalVolatilityDamage","unit_name":"Hitpoints"},
+    "2688": {"attribute":2688,"name":"structureHPBonusAdd","unit_name":"Hitpoints"},
+    "3161": {"attribute":3161,"name":"specializationAsteroidDurationMultiplier","unit_name":"Multiplier"},
+    "5679": {"attribute":5679,"name":"FuelCapacityAdd","unit_name":"Volume"},
+    "5803": {"attribute":5803,"name":"miningEfficiency","unit_name":"Percentage"},
+    "6252": {"attribute":6252,"name":"thrustMultiplier","unit_name":"Multiplier"},
+    "6305": {"attribute":6305,"name":"signatureEmReduction","unit_name":"Percentage"},
+    "6413": {"attribute":6413,"name":"fuelResponseKnee","unit_name":null},
+    "6415": {"attribute":6415,"name":"fuelResponseReach","unit_name":null},
+    "6417": {"attribute":6417,"name":"energyCapacity","unit_name":"Megajoule"},
+    "6466": {"attribute":6466,"name":"activationPowerDraw","unit_name":"MegaWatts"},
+    "6554": {"attribute":6554,"name":"capacitorDrainRate","unit_name":"MegaWatts"},
+    "6560": {"attribute":6560,"name":"leapBoostAdd","unit_name":null},
+    "6616": {"attribute":6616,"name":"creationAnchorPowerPerKilotonne","unit_name":"MegaWatts"},
+    "6617": {"attribute":6617,"name":"generatorUnfuelledOutput","unit_name":null},
+    "6619": {"attribute":6619,"name":"materialAnalyzerPenetration","unit_name":"Length"},
+    "6621": {"attribute":6621,"name":"materialAnalyzerAnalysisRate","unit_name":null},
+    "6638": {"attribute":6638,"name":"quenchHeatRejection","unit_name":"Heat Conductance"},
+    "6641": {"attribute":6641,"name":"capacitorSelfDischarge","unit_name":"Percent Per Minute"}
+  },
+  "traits": {
+    "42": {"trait":42,"name":"Semiconduction","bounds":{"11":[1.9,3.2]}},
+    "44": {"trait":44,"name":"Optical","bounds":{"7":[1400,3900],"11":[3,9]}},
+    "52": {"trait":52,"name":"Glass Formation","bounds":{"7":[1400,2100]}},
+    "56": {"trait":56,"name":"Fluidity","bounds":{"82":[61.599998474121094,295]}},
+    "58": {"trait":58,"name":"Heat And Wear Resistance","bounds":{"7":[1825,3900],"8":[8,30]}},
+    "59": {"trait":59,"name":"Melt Resistance","bounds":{"7":[1950,3900]}},
+    "60": {"trait":60,"name":"Melt Containment","bounds":{"7":[1825,2500],"19":[0.5499999523162842,10]}},
+    "61": {"trait":61,"name":"Thermal Buffering","bounds":{"9":[1.28,2.6032001972198486]}},
+    "64": {"trait":64,"name":"High Temperature Refractory","bounds":{"7":[1825,3900]}},
+    "65": {"trait":65,"name":"Very High Temperature Refractory","bounds":{"7":[2100,3900]}},
+    "67": {"trait":67,"name":"Hot Pressure Strength","bounds":{"19":[0.5499999523162842,9]}},
+    "78": {"trait":78,"name":"Photoconduction","bounds":{"11":[2,3.2]}},
+    "79": {"trait":79,"name":"Dense Stiffness","bounds":{"4":[4500,18733.80078125]}},
+    "82": {"trait":82,"name":"Optical Transmission","bounds":{"7":[1400,3003],"11":[3,9]}},
+    "83": {"trait":83,"name":"Light Amplification","bounds":{"7":[1400,2500],"11":[4.95,9]}},
+    "84": {"trait":84,"name":"Heat Sinking","bounds":{"9":[1.28,2.6032001972198486]}},
+    "86": {"trait":86,"name":"Catalysis","bounds":{"14":[0.31,0.8825000524520874]}},
+    "122": {"trait":122,"name":"Resonance","bounds":{"19":[0.5499999523162842,8.05],"80":[0.99,1]}},
+    "140": {"trait":140,"name":"Radome","bounds":{"10":[-12,-5],"11":[4,9]}},
+    "156": {"trait":156,"name":"Electrolysis","bounds":{"137":[4.5,16]}},
+    "180": {"trait":180,"name":"Capacitor Dielectric","bounds":{"10":[-12,-5],"11":[4,9]}},
+    "183": {"trait":183,"name":"Stiff Skin","bounds":{"4":[3200,4000]}},
+    "185": {"trait":185,"name":"Solar Absorption","bounds":{"83":[0.8,0.9750000238418579]}},
+    "201": {"trait":201,"name":"Thermal Insulation","bounds":{"9":[0.2,0.7]}},
+    "207": {"trait":207,"name":"Solid","bounds":{"12":[0.12,0.95],"82":[295,3900]}},
+    "209": {"trait":209,"name":"Entanglement","bounds":{"258":[0.44,1]}},
+    "210": {"trait":210,"name":"Adhesion","bounds":{"232":[0.01,0.029650000855326653]}},
+    "212": {"trait":212,"name":"Quick Signal","bounds":{"15":[0.6,1]}},
+    "213": {"trait":213,"name":"Heat Capacity","bounds":{"5":[3500,4182]}},
+    "214": {"trait":214,"name":"Deep Entanglement","bounds":{"258":[0.85,1]}},
+    "218": {"trait":218,"name":"Nonlocal Coherence","bounds":{"230":[1,1],"258":[0.44,1]}}
+  },
+  "metrics": {
+    "mass": ["Mass · kg","min"],
+    "volume": ["Packed m³","min"],
+    "cells": ["Cells","min"],
+    "capacity": ["Storage m³","max"],
+    "cargoCell": ["m³ / cell","max"],
+    "mwCell": ["MW / cell","max"],
+    "thrustLinks": ["Thruster ports","max"],
+    "reach": ["Preview m","max"],
+    "charges": ["Charge types","max"],
+    "connectors": ["Connectors","max"],
+    "surfaces": ["Plating cells","max"],
+    "cellsPerT": ["Cells / t","max"],
+    "products": ["Products","max"],
+    "recipes": ["Jobs listed","max"],
+    "exclusive": ["Exclusive","max"],
+    "rockBatch": ["Rock cap","max"],
+    "a4": ["mass","min"],
+    "a6": ["Activation MJ","min"],
+    "a9": ["hp","max"],
+    "a11": ["Rated MW","max"],
+    "a30": ["Online MW","min"],
+    "a54": ["maxRange","max"],
+    "a73": ["Cycle ms","min"],
+    "a77": ["Mining m³","max"],
+    "a83": ["Repair HP","max"],
+    "a117": ["Kinetic","max"],
+    "a118": ["Thermal","max"],
+    "a669": ["Delay ms","min"],
+    "a782": ["specializationAsteroidYieldMultiplier","max"],
+    "a783": ["crystalVolatilityChance","max"],
+    "a784": ["crystalVolatilityDamage","max"],
+    "a2688": ["Structure HP","max"],
+    "a3161": ["specializationAsteroidDurationMultiplier","max"],
+    "a5679": ["FuelCapacityAdd","max"],
+    "a5803": ["Efficiency %","max"],
+    "a6252": ["Thrust factor","max"],
+    "a6305": ["EM reduction","max"],
+    "a6413": ["Fuel knee","max"],
+    "a6415": ["Fuel reach","max"],
+    "a6417": ["energyCapacity","max"],
+    "a6466": ["Active MW","min"],
+    "a6554": ["capacitorDrainRate","min"],
+    "a6560": ["Leap boost","max"],
+    "a6616": ["creationAnchorPowerPerKilotonne","max"],
+    "a6617": ["Unfuelled MW","max"],
+    "a6619": ["Depth m","max"],
+    "a6621": ["Scan rate","max"],
+    "a6638": ["Heat rejection","max"],
+    "a6641": ["capacitorSelfDischarge","min"],
+    "p4": ["density","max"],
+    "p5": ["specific heat","max"],
+    "p7": ["liquidus","max"],
+    "p8": ["hardness","max"],
+    "p9": ["thermal conductivity","max"],
+    "p10": ["electrical conductivity","max"],
+    "p11": ["band gap","max"],
+    "p12": ["emissivity","max"],
+    "p14": ["catalytic activity","max"],
+    "p15": ["compute substrate","max"],
+    "p19": ["thermal expansion","max"],
+    "p80": ["crystallinity","max"],
+    "p82": ["solidus or first transition","max"],
+    "p83": ["solar absorptance","max"],
+    "p114": ["repair amount","max"],
+    "p137": ["oxidizing power","max"],
+    "p142": ["builtMass","min"],
+    "p179": ["capacitor need","min"],
+    "p180": ["range","max"],
+    "p182": ["cycle time","min"],
+    "p183": ["mining amount","max"],
+    "p184": ["cooldown","min"],
+    "p185": ["mining efficiency","max"],
+    "p188": ["fuel capacity","max"],
+    "p189": ["EM signature reduction","max"],
+    "p198": ["fuel response knee","max"],
+    "p199": ["fuel response reach","max"],
+    "p200": ["power output","max"],
+    "p206": ["power draw","max"],
+    "p212": ["thermal damage","max"],
+    "p213": ["volatility chance","min"],
+    "p214": ["volatility damage","min"],
+    "p215": ["hp (lens structure)","max"],
+    "p217": ["beam tick multiplier","min"],
+    "p218": ["yield multiplier","max"],
+    "p219": ["kinetic damage","max"],
+    "p230": ["parity","max"],
+    "p232": ["fluid viscosity","max"],
+    "p233": ["capacitor capacity","max"],
+    "p234": ["structure HP bonus","max"],
+    "p257": ["loadRating","max"],
+    "p258": ["non-locality","max"],
+    "p259": ["heat tolerance","max"],
+    "p260": ["feralization tolerance","max"],
+    "p261": ["trauma capacity","max"],
+    "p262": ["temporal drift tolerance","max"],
+    "p270": ["leap boost add","max"],
+    "p271": ["anchor power per kilotonne","min"],
+    "p274": ["analyzer penetration","max"],
+    "p275": ["analysis rate","max"],
+    "p276": ["Quench heat rejection","max"],
+    "p279": ["capacitor self-discharge","min"]
+  },
+  "comparisons": {
+    "power": {
+      "group": "power",
+      "label": "Generators",
+      "basis": "blend",
+      "sort": "a11",
+      "order": "max",
+      "leaders": [98997],
+      "advice": "The C-Reactor leads on rated output if you can supply suitable C-Fuel. Use a D-Reactor for a D-Fuel line. Keep an Emergency Generator for a smaller footprint. Check the actual temperature limit and the fuel in each bay.",
+      "columns": [
+        {"key":"a11","label":"Rated MW"},
+        {"key":"mwCell","label":"MW / cell"},
+        {"key":"a6617","label":"Unfuelled MW"},
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"}
+      ],
+      "rows": [
+        {"id":98997,"name":"C-Reactor","values":{"a11":63.61086761395906,"mwCell":15.902716903489765,"a6617":0.3,"mass":119317.15570453095,"cells":4}},
+        {"id":98996,"name":"D-Reactor","values":{"a11":21.203622537986348,"mwCell":5.300905634496587,"a6617":0.3,"mass":119934.96633886408,"cells":4}},
+        {"id":95318,"name":"Emergency Generator","values":{"a11":2.1792612052930416,"mwCell":1.0896306026465208,"a6617":0.3,"mass":59967.48316943204,"cells":2}}
+      ]
+    },
+    "engines": {
+      "group": "engines",
+      "label": "Propulsion engines",
+      "basis": "blend",
+      "sort": "thrustLinks",
+      "order": "max",
+      "leaders": [97360],
+      "advice": "R50 supports six thrusters. R25 supports four in a smaller space. Each additional thruster spends an exterior slot. The fuel curve and loaded mass can change the better choice. A multiplier is not measured speed.",
+      "columns": [
+        {"key":"thrustLinks","label":"Thruster ports"},
+        {"key":"a6252","label":"Thrust factor"},
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a6413","label":"Fuel knee"},
+        {"key":"a6415","label":"Fuel reach"}
+      ],
+      "rows": [
+        {
+          "id": 97360,
+          "name": "Propulsion Engine R50",
+          "values": {"thrustLinks":6,"a6252":600000000,"mass":175843.1941284286,"cells":32,"a6413":51.26317110615314,"a6415":23.298629342131107}
+        },
+        {
+          "id": 97359,
+          "name": "Propulsion Engine R25",
+          "values": {"thrustLinks":4,"a6252":400000000,"mass":83702.14468214665,"cells":24,"a6413":30,"a6415":17.60625640355664}
+        },
+        {
+          "id": 95320,
+          "name": "Propulsion Engine R10",
+          "values": {"thrustLinks":2,"a6252":200000000,"mass":65304.0028775924,"cells":12,"a6413":12,"a6415":11.741726096677123}
+        }
+      ]
+    },
+    "boosts": {
+      "group": "boosts",
+      "label": "Leap boosters",
+      "basis": "blend",
+      "sort": "a6560",
+      "order": "max",
+      "leaders": [98873],
+      "advice": "The twin offers a larger boost. Both need an available Leap output. Its two ports and the exterior limit constrain how many you can use.",
+      "columns": [{"key":"a6560","label":"Leap boost"},{"key":"cells","label":"Cells"},{"key":"mass","label":"Mass · kg"},{"key":"a30","label":"Online MW"}],
+      "rows": [
+        {"id":98873,"name":"Leap Twin Booster","values":{"a6560":34038915635.004044,"cells":4,"mass":3012.181820676452,"a30":0.01}},
+        {"id":98872,"name":"Leap Booster","values":{"a6560":6807783127.000809,"cells":4,"mass":913.1808091895342,"a30":0.01}}
+      ]
+    },
+    "storage": {
+      "group": "storage",
+      "label": "Cargo holds",
+      "basis": "blend",
+      "sort": "capacity",
+      "order": "max",
+      "leaders": [98833],
+      "advice": "The Cargo Hold is the large general option. An Ore Hold adds little extra nominal volume and restricts what it takes. Reserve crude storage for the extractor. The exterior Cargo Container uses an exterior slot.",
+      "columns": [{"key":"capacity","label":"Storage m³"},{"key":"cargoCell","label":"m³ / cell"},{"key":"cells","label":"Cells"},{"key":"mass","label":"Mass · kg"}],
+      "rows": [
+        {"id":98833,"name":"Ore Hold","values":{"capacity":352.9,"cargoCell":7.352083333333333,"cells":48,"mass":10040.63586936822}},
+        {"id":98308,"name":"Cargo Hold","values":{"capacity":349.8,"cargoCell":7.2875000000000005,"cells":48,"mass":10040.63586936822}},
+        {"id":99201,"name":"Crude Matter Hold","values":{"capacity":262.4,"cargoCell":7.288888888888888,"cells":36,"mass":18216.79045947671}},
+        {"id":95315,"name":"Cargo Blister","values":{"capacity":12.3,"cargoCell":6.15,"cells":2,"mass":5461.378288704531}},
+        {"id":99029,"name":"Cargo Container","values":{"capacity":12.3,"cargoCell":6.15,"cells":2,"mass":5971.378288704531}}
+      ]
+    },
+    "weapons": {
+      "group": "weapons",
+      "label": "Weapon platforms",
+      "basis": "blend",
+      "sort": "reach",
+      "order": "max",
+      "leaders": [98686],
+      "advice": "Railgun leads preview reach. Stuttergun trades reach for lower online draw and a shorter base delay. Check slugs versus chemical rounds, charge buffers, linked rooms and cooling. Range alone cannot rank damage per second.",
+      "columns": [
+        {"key":"reach","label":"Preview m"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a669","label":"Delay ms"},
+        {"key":"cells","label":"Cells"},
+        {"key":"charges","label":"Charge types"}
+      ],
+      "rows": [
+        {"id":98686,"name":"Railgun","values":{"reach":45000,"a30":2.61,"a6":30,"a669":4000,"cells":1,"charges":1}},
+        {"id":95753,"name":"Stuttergun","values":{"reach":35000,"a30":1.65,"a6":12,"a669":1330.7724735924785,"cells":27,"charges":5}},
+        {"id":95317,"name":"Cutting Laser","values":{"reach":17279.99989302157,"a30":0.05,"a6":2.307723763434819,"a669":2000,"cells":8,"charges":8}}
+      ]
+    },
+    "mining": {
+      "group": "mining",
+      "label": "Mining tools",
+      "basis": "blend",
+      "sort": "reach",
+      "order": "max",
+      "leaders": [95503],
+      "advice": "A Cutting Laser targets rock. The Crude Matter Extractor targets rifts. Different feedstocks and lenses prevent a direct yield comparison. Budget coolant and space for the matching rack.",
+      "columns": [
+        {"key":"reach","label":"Preview m"},
+        {"key":"a77","label":"Mining m³"},
+        {"key":"a5803","label":"Efficiency %"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"a73","label":"Cycle ms"}
+      ],
+      "rows": [
+        {
+          "id": 95503,
+          "name": "Crude Matter Extractor",
+          "values": {"reach":50399.99968797957,"a77":2.9606248915583913,"a5803":90,"a6":17.307928225761145,"a30":0.35,"a73":2400.032397521046}
+        },
+        {
+          "id": 95317,
+          "name": "Cutting Laser",
+          "values": {"reach":17279.99989302157,"a77":14.254860588984846,"a5803":50.76828709695542,"a6":2.307723763434819,"a30":0.05,"a73":1600.0215983473636}
+        }
+      ]
+    },
+    "lenses": {
+      "group": "lenses",
+      "label": "Doped mining lenses",
+      "basis": "blend",
+      "sort": "p212",
+      "order": "max",
+      "leaders": [83898],
+      "advice": "On the reference blend, Eclipsite leads thermal damage and Gravionite minimizes wear per event. The wear chance, beam tick and target determine the practical trade. Compare delivered material over one trip.",
+      "columns": [
+        {"key":"p212","label":"thermal damage"},
+        {"key":"p214","label":"volatility damage"},
+        {"key":"p213","label":"volatility chance"},
+        {"key":"p218","label":"yield multiplier"},
+        {"key":"p217","label":"beam tick multiplier"},
+        {"key":"p215","label":"hp (lens structure)"}
+      ],
+      "rows": [
+        {
+          "id": 83898,
+          "name": "Eclipsite Mining Lens",
+          "values": {
+            "p212": 267.01263994887313,
+            "p214": 0.0062267524060168195,
+            "p213": 0.06854120599330116,
+            "p218": 1.6784469741296428,
+            "p217": 0.9674837740518534,
+            "p215": 1.0035466001146471
+          }
+        },
+        {
+          "id": 83896,
+          "name": "Gravionite Mining Lens",
+          "values": {
+            "p212": 232.01263994887316,
+            "p214": 0.004226752406016819,
+            "p213": 0.048541205993301154,
+            "p218": 1.528446974129643,
+            "p217": 0.9674837740518534,
+            "p215": 1.0035466001146471
+          }
+        },
+        {
+          "id": 83897,
+          "name": "Luminalis Mining Lens",
+          "values": {
+            "p212": 202.01263994887316,
+            "p214": 0.005226752406016819,
+            "p213": 0.09854120599330116,
+            "p218": 1.378446974129643,
+            "p217": 0.8587418870259267,
+            "p215": 1.0017733000573235
+          }
+        },
+        {
+          "id": 83895,
+          "name": "Radiantium Mining Lens",
+          "values": {
+            "p212": 172.01263994887316,
+            "p214": 0.0072267524060168195,
+            "p213": 0.07854120599330115,
+            "p218": 1.2284469741296429,
+            "p217": 0.7837418870259267,
+            "p215": 1.0017733000573235
+          }
+        }
+      ]
+    },
+    "repair": {
+      "group": "repair",
+      "label": "Repair systems",
+      "basis": "blend",
+      "sort": "a83",
+      "order": "max",
+      "leaders": [95316],
+      "advice": "Use an internal unit for section repair. The exterior unit has a different target and charge requirement. Verify shielding state, activation cost and actual restored integrity.",
+      "columns": [
+        {"key":"a83","label":"Repair HP"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"a73","label":"Cycle ms"},
+        {"key":"reach","label":"Preview m"},
+        {"key":"cells","label":"Cells"}
+      ],
+      "rows": [
+        {
+          "id": 95316,
+          "name": "Section Repair Unit (SRU)",
+          "values": {"a83":301.1029018805651,"a6":25.28053624584374,"a30":0.11,"a73":9600.120519576829,"reach":null,"cells":6}
+        },
+        {"id":98295,"name":"External Section Repair Unit (ESRU)","values":{"a83":36,"a6":10,"a30":0.11,"a73":4000,"reach":3000,"cells":8}}
+      ]
+    },
+    "sections": {
+      "group": "sections",
+      "label": "Body sections",
+      "basis": "blend",
+      "sort": "cells",
+      "order": "max",
+      "leaders": [97302],
+      "advice": "R02 has the most interior cells in the catalogue. A utility section may offer better cells per tonne. Check contiguous blocks, joints and every ancestor load before adding mass.",
+      "columns": [
+        {"key":"cells","label":"Cells"},
+        {"key":"connectors","label":"Connectors"},
+        {"key":"surfaces","label":"Plating cells"},
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"p257","label":"loadRating"},
+        {"key":"cellsPerT","label":"Cells / t"}
+      ],
+      "rows": [
+        {
+          "id": 97302,
+          "name": "Exclave General Section R02",
+          "values": {"cells":480,"connectors":7,"surfaces":320,"mass":1701026.393522336,"p257":23248617.675,"cellsPerT":0.28218257037508876}
+        },
+        {
+          "id": 97301,
+          "name": "Exclave General Section R01",
+          "values": {"cells":296,"connectors":4,"surfaces":290,"mass":2115032.0335539253,"p257":21929684.675,"cellsPerT":0.13995059899997164}
+        },
+        {
+          "id": 99408,
+          "name": "Exclave Utility Section 01v10",
+          "values": {"cells":253,"connectors":5,"surfaces":115,"mass":502562.4032865371,"p257":12963677.825,"cellsPerT":0.503420069518713}
+        },
+        {
+          "id": 99409,
+          "name": "Exclave Utility Section 01v11",
+          "values": {"cells":218,"connectors":3,"surfaces":103,"mass":590176.9817003815,"p257":12682164.4,"cellsPerT":0.36938072266375394}
+        },
+        {
+          "id": 97303,
+          "name": "Exclave General Section R03",
+          "values": {"cells":182,"connectors":5,"surfaces":209,"mass":1340026.6701981495,"p257":16063503.850000001,"cellsPerT":0.13581819231484973}
+        },
+        {
+          "id": 99399,
+          "name": "Exclave Utility Section 01v01",
+          "values": {"cells":169,"connectors":1,"surfaces":154,"mass":694333.3341193399,"p257":12170467.350000001,"cellsPerT":0.2433989435554779}
+        },
+        {
+          "id": 98830,
+          "name": "Exclave Mobility Extension 01",
+          "values": {"cells":138,"connectors":3,"surfaces":157,"mass":900413.6554552333,"p257":12686270.65,"cellsPerT":0.15326289107669033}
+        },
+        {
+          "id": 99403,
+          "name": "Exclave Utility Section 01v05",
+          "values": {"cells":106,"connectors":3,"surfaces":36,"mass":463154.1826550769,"p257":9112655.9,"cellsPerT":0.2288654706567575}
+        },
+        {
+          "id": 99402,
+          "name": "Exclave Utility Section 01v04",
+          "values": {"cells":104,"connectors":2,"surfaces":53,"mass":503352.29003669374,"p257":9335696.675,"cellsPerT":0.20661473496508487}
+        },
+        {
+          "id": 99405,
+          "name": "Exclave Utility Section 01v07",
+          "values": {"cells":83,"connectors":2,"surfaces":51,"mass":1118715.5659846866,"p257":12714951.6,"cellsPerT":0.07419222769725556}
+        },
+        {
+          "id": 99407,
+          "name": "Exclave Utility Section 01v09",
+          "values": {"cells":66,"connectors":2,"surfaces":43,"mass":282093.7678873681,"p257":6593378.9,"cellsPerT":0.23396475751407558}
+        },
+        {
+          "id": 99404,
+          "name": "Exclave Utility Section 01v06",
+          "values": {"cells":64,"connectors":1,"surfaces":50,"mass":561557.4970500928,"p257":8658108.725000001,"cellsPerT":0.11396873932980542}
+        },
+        {
+          "id": 99401,
+          "name": "Exclave Utility Section 01v03",
+          "values": {"cells":62,"connectors":1,"surfaces":66,"mass":377440.901663689,"p257":7230428.575,"cellsPerT":0.1642641264545405}
+        },
+        {
+          "id": 99400,
+          "name": "Exclave Utility Section 01v02",
+          "values": {"cells":61,"connectors":1,"surfaces":79,"mass":398661.60836279363,"p257":7362716.45,"cellsPerT":0.1530119748688924}
+        },
+        {
+          "id": 98696,
+          "name": "Exclave General Section 01v43",
+          "values": {"cells":60,"connectors":2,"surfaces":91,"mass":505658.6860676453,"p257":8140990.8,"cellsPerT":0.1186571132923709}
+        },
+        {
+          "id": 99406,
+          "name": "Exclave Utility Section 01v08",
+          "values": {"cells":52,"connectors":1,"surfaces":59,"mass":528478.1977587729,"p257":8079446.075,"cellsPerT":0.09839573367553701}
+        }
+      ]
+    },
+    "roots": {
+      "group": "roots",
+      "label": "Root sections",
+      "basis": "blend",
+      "sort": "p257",
+      "order": "max",
+      "leaders": [98357],
+      "advice": "The root carries the entire tree. Compare a matched set of manufactured properties. Independent limits do not describe a real hull.",
+      "columns": [
+        {"key":"p257","label":"loadRating"},
+        {"key":"cells","label":"Cells"},
+        {"key":"connectors","label":"Connectors"},
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cellsPerT","label":"Cells / t"}
+      ],
+      "rows": [
+        {
+          "id": 98357,
+          "name": "Exclave General Root 02",
+          "values": {"p257":5115768.8,"cells":35,"connectors":6,"mass":232189.98264277267,"cellsPerT":0.15073863050262576}
+        },
+        {
+          "id": 97304,
+          "name": "Exclave General Section R0",
+          "values": {"p257":4652226.55,"cells":15,"connectors":6,"mass":260738.33023292923,"cellsPerT":0.05752894093706832}
+        },
+        {
+          "id": 98693,
+          "name": "Exclave General Root 03",
+          "values": {"p257":4288812.1,"cells":34,"connectors":6,"mass":150709.33873643907,"cellsPerT":0.2255998220485812}
+        },
+        {
+          "id": 99225,
+          "name": "Exclave General Root 04",
+          "values": {"p257":4239807.6,"cells":34,"connectors":4,"mass":145890.66744575623,"cellsPerT":0.23305123347003384}
+        }
+      ]
+    },
+    "joints": {
+      "group": "joints",
+      "label": "Joints",
+      "basis": "blend",
+      "sort": "connectors",
+      "order": "max",
+      "leaders": [98367],
+      "advice": "An adaptor can bottleneck a branch even when the root has room. Check joint orientation and the child rating after parent limits.",
+      "columns": [{"key":"connectors","label":"Connectors"},{"key":"p257","label":"loadRating"},{"key":"mass","label":"Mass · kg"},{"key":"cells","label":"Cells"}],
+      "rows": [
+        {"id":98367,"name":"Exclave General Joint 01v21","values":{"connectors":4,"p257":765530.1499999999,"mass":17437.21386493603,"cells":1}},
+        {"id":98366,"name":"Exclave General Joint 01v20","values":{"connectors":3,"p257":494495.82499999995,"mass":11071.561660981504,"cells":0}},
+        {"id":98368,"name":"Exclave General Joint 01v22","values":{"connectors":2,"p257":5610810.95,"mass":267477.0323128428,"cells":40}}
+      ]
+    },
+    "printers": {
+      "group": "printers",
+      "label": "Printers",
+      "basis": "blend",
+      "sort": "exclusive",
+      "order": "max",
+      "leaders": [97517],
+      "advice": "Add the Printer for chambers, optics and ammunition. Retain access to Emergency Printer products through a working Assembler before retiring a machine.",
+      "columns": [
+        {"key":"exclusive","label":"Exclusive"},
+        {"key":"products","label":"Products"},
+        {"key":"recipes","label":"Jobs listed"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":97517,"name":"Printer","values":{"exclusive":31,"products":72,"recipes":71,"cells":16,"a30":0.00800000022850151,"a6466":0.2}},
+        {"id":95302,"name":"Emergency Printer","values":{"exclusive":0,"products":77,"recipes":75,"cells":9,"a30":0.00800000022850151,"a6466":0.1}}
+      ]
+    },
+    "processors": {
+      "group": "processors",
+      "label": "Processors",
+      "basis": "blend",
+      "sort": "rockBatch",
+      "order": "max",
+      "leaders": [97518],
+      "advice": "A full processor accepts two additional stack sources. The 17 standard rock jobs double their run cap. Each run still lists one second. Two lines increase simultaneous processing capacity.",
+      "columns": [
+        {"key":"rockBatch","label":"Rock cap"},
+        {"key":"recipes","label":"Jobs listed"},
+        {"key":"products","label":"Products"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":97518,"name":"Matter Processor","values":{"rockBatch":50,"recipes":26,"products":23,"cells":16,"a30":0.00800000022850151,"a6466":null}},
+        {"id":95486,"name":"Emergency Processor","values":{"rockBatch":25,"recipes":24,"products":23,"cells":6,"a30":0.00800000022850151,"a6466":0.1}}
+      ]
+    },
+    "assemblers": {
+      "group": "assemblers",
+      "label": "Assemblers",
+      "basis": "blend",
+      "sort": "products",
+      "order": "max",
+      "leaders": [98511],
+      "advice": "The full Assembler covers every Emergency Assembler product plus 42 more. It occupies twice as many cells and lists twice the active draw. Keep a second lane if assembly is the bottleneck.",
+      "columns": [
+        {"key":"products","label":"Products"},
+        {"key":"exclusive","label":"Exclusive"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":98511,"name":"Assembler","values":{"products":94,"exclusive":38,"cells":32,"a30":0.05,"a6466":0.5}},
+        {"id":99663,"name":"Emergency Assembler","values":{"products":52,"exclusive":0,"cells":16,"a30":0.025,"a6466":0.25}}
+      ]
+    },
+    "shell": {
+      "group": "shell",
+      "label": "Shells",
+      "basis": "blend",
+      "sort": "p261",
+      "order": "max",
+      "leaders": [91968],
+      "advice": "Compare tolerance and mass alongside the required frame, C-Salt and Nursery access. Confirm which Shell is actually available for recovery.",
+      "columns": [
+        {"key":"p261","label":"trauma capacity"},
+        {"key":"p262","label":"temporal drift tolerance"},
+        {"key":"p259","label":"heat tolerance"},
+        {"key":"p260","label":"feralization tolerance"},
+        {"key":"mass","label":"Mass · kg"}
+      ],
+      "rows": [
+        {"id":91968,"name":"Rugged Shell","values":{"p261":106.66666666666667,"p262":0.7500000000000001,"p259":0,"p260":0,"mass":200}},
+        {"id":91749,"name":"Reaping Shell","values":{"p261":100,"p262":0.7500000000000001,"p259":0,"p260":0,"mass":120}},
+        {"id":91967,"name":"Aggressive Shell","values":{"p261":100,"p262":0.7500000000000001,"p259":0,"p260":0,"mass":160}},
+        {"id":91969,"name":"Blank Shell","values":{"p261":100,"p262":0.7500000000000001,"p259":0,"p260":0,"mass":200}},
+        {"id":91979,"name":"Ancient Shell","values":{"p261":100,"p262":0.7500000000000001,"p259":0,"p260":0,"mass":44}}
+      ]
+    },
+    "charge": {
+      "group": "charge",
+      "label": "Ammunition",
+      "basis": "blend",
+      "sort": "a117",
+      "order": "max",
+      "leaders": [98687],
+      "advice": "Slug Round belongs to the Stuttergun. Railgun Slug belongs to the Railgun. Damage channels are individual declarations before hit resolution.",
+      "columns": [{"key":"a117","label":"Kinetic"},{"key":"a118","label":"Thermal"},{"key":"volume","label":"Packed m³"},{"key":"mass","label":"Mass · kg"}],
+      "rows": [
+        {"id":98687,"name":"Railgun Slug","values":{"a117":600,"a118":0,"volume":2,"mass":453.66471063050415}},
+        {"id":82128,"name":"Slug Round","values":{"a117":318.44679849137805,"a118":0,"volume":0.3,"mass":453.66471063050415}},
+        {"id":82126,"name":"Pyro Round","values":{"a117":159.22339924568902,"a118":159.06478922256423,"volume":0.3,"mass":381.50044142182514}}
+      ]
+    },
+    "defense": {
+      "group": "defense",
+      "label": "Defense and cooling",
+      "basis": "blend",
+      "sort": "cells",
+      "order": "min",
+      "leaders": [95759],
+      "advice": "The shield, Quench, scrambler and brace solve different problems. Quench adds thermal conductance. Non-locality has no demonstrated direct bridge to shield strength.",
+      "columns": [
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"a6466","label":"Active MW"},
+        {"key":"a6638","label":"Heat rejection"},
+        {"key":"a6305","label":"EM reduction"},
+        {"key":"a2688","label":"Structure HP"},
+        {"key":"mass","label":"Mass · kg"}
+      ],
+      "rows": [
+        {
+          "id": 95759,
+          "name": "Structural Brace",
+          "values": {"cells":5,"a30":0,"a6466":null,"a6638":null,"a6305":null,"a2688":335.1457566061,"mass":26018.386413529035}
+        },
+        {
+          "id": 95763,
+          "name": "EM Scrambler",
+          "values": {"cells":6,"a30":0.075,"a6466":null,"a6638":null,"a6305":-52.89933696682626,"a2688":null,"mass":9740.362215954052}
+        },
+        {
+          "id": 99034,
+          "name": "Displacement Shield",
+          "values": {"cells":16,"a30":0.01,"a6466":0.0064,"a6638":null,"a6305":null,"a2688":null,"mass":11009.260622846203}
+        },
+        {"id":99551,"name":"Quench","values":{"cells":32,"a30":0.2,"a6466":null,"a6638":0.9999730425319873,"a6305":null,"a2688":null,"mass":24763.42891129547}}
+      ]
+    },
+    "sensors": {
+      "group": "sensors",
+      "label": "Sensors",
+      "basis": "blend",
+      "sort": "a30",
+      "order": "min",
+      "leaders": [95678,95718,98847],
+      "advice": "Choose a Gravity Sensor and link the scanner or detector for the signal you need. The Material Analyzer answers a different question about composition.",
+      "columns": [
+        {"key":"a30","label":"Online MW"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"reach","label":"Preview m"},
+        {"key":"a6619","label":"Depth m"},
+        {"key":"a6621","label":"Scan rate"},
+        {"key":"cells","label":"Cells"},
+        {"key":"mass","label":"Mass · kg"}
+      ],
+      "rows": [
+        {"id":95678,"name":"Ion Tube","values":{"a30":0.01,"a6":null,"reach":null,"a6619":null,"a6621":null,"cells":5,"mass":1878.0196129546907}},
+        {"id":95718,"name":"Gravity Sensor","values":{"a30":0.01,"a6":null,"reach":null,"a6619":null,"a6621":null,"cells":4,"mass":199.5}},
+        {"id":98847,"name":"Thermal Detector","values":{"a30":0.01,"a6":null,"reach":null,"a6619":null,"a6621":null,"cells":4,"mass":1871.555527275564}},
+        {"id":95322,"name":"Directional Scanner","values":{"a30":0.025,"a6":10,"reach":null,"a6619":null,"a6621":null,"cells":1,"mass":1634.7415701340142}},
+        {
+          "id": 98670,
+          "name": "Material Analyzer",
+          "values": {"a30":0.23,"a6":5,"reach":14400,"a6619":146.24975976938725,"a6621":8.301961301622825,"cells":1,"mass":1046.5190281820119}
+        }
+      ]
+    },
+    "modules": {
+      "group": "modules",
+      "label": "All modules",
+      "basis": "blend",
+      "sort": "cells",
+      "order": "min",
+      "leaders": [95322,95325,95326,98613,98614,98670,98686,98849,98871,99061,99221,99222,99223,99224,99274,99418,99464],
+      "advice": "Filter by role before using a cost ranking. A blank is an absent declaration. Compare the specific attributes and port types on the item pages.",
+      "columns": [
+        {"key":"cells","label":"Cells"},
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"a6466","label":"Active MW"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"volume","label":"Packed m³"}
+      ],
+      "rows": [
+        {"id":95322,"name":"Directional Scanner","values":{"cells":1,"mass":1634.7415701340142,"a30":0.025,"a6466":null,"a6":10,"volume":8}},
+        {"id":95325,"name":"Capacitor","values":{"cells":1,"mass":27478.434888321637,"a30":0,"a6466":null,"a6":null,"volume":8}},
+        {"id":95326,"name":"Thruster","values":{"cells":1,"mass":457.1465766432674,"a30":0.01,"a6466":null,"a6":null,"volume":4.7}},
+        {"id":98613,"name":"Headlight Controller","values":{"cells":1,"mass":722.1584160816849,"a30":0.01,"a6466":null,"a6":null,"volume":8}},
+        {"id":98614,"name":"Headlight","values":{"cells":1,"mass":200.1797464074053,"a30":0,"a6466":null,"a6":null,"volume":8}},
+        {"id":98670,"name":"Material Analyzer","values":{"cells":1,"mass":1046.5190281820119,"a30":0.23,"a6466":null,"a6":5,"volume":25}},
+        {"id":98686,"name":"Railgun","values":{"cells":1,"mass":9603.32,"a30":2.61,"a6466":null,"a6":30,"volume":8}},
+        {"id":98849,"name":"Transmitter","values":{"cells":1,"mass":407.59124275686025,"a30":0.01,"a6466":null,"a6":null,"volume":8}},
+        {"id":98871,"name":"Projector: Skull","values":{"cells":1,"mass":75.70380753720015,"a30":0,"a6466":null,"a6":null,"volume":8}},
+        {"id":99061,"name":"Fire Control Unit","values":{"cells":1,"mass":10644.232471729421,"a30":0.00800000022850151,"a6466":null,"a6":null,"volume":8}},
+        {"id":99221,"name":"Cast Torch","values":{"cells":1,"mass":1059.1587622846205,"a30":0.01,"a6466":null,"a6":null,"volume":8}},
+        {"id":99222,"name":"Torchlighter","values":{"cells":1,"mass":5340.481924058711,"a30":0.01,"a6466":null,"a6":null,"volume":8}},
+        {"id":99223,"name":"Projector: Horns","values":{"cells":1,"mass":75.70380753720015,"a30":0,"a6466":null,"a6":null,"volume":8}},
+        {"id":99224,"name":"Projector: Wings","values":{"cells":1,"mass":75.70380753720015,"a30":0,"a6466":null,"a6":null,"volume":8}},
+        {"id":99274,"name":"CHISTA","values":{"cells":1,"mass":44.78058091895342,"a30":0.01,"a6466":null,"a6":null,"volume":8}},
+        {"id":99418,"name":"Locus","values":{"cells":1,"mass":4421.737091895342,"a30":0,"a6466":5,"a6":null,"volume":8}},
+        {"id":99464,"name":"Torch Ejector","values":{"cells":1,"mass":13216.822321633696,"a30":0,"a6466":null,"a6":null,"volume":8}},
+        {"id":95303,"name":"Handling Room","values":{"cells":2,"mass":54394.5728929164,"a30":0.01,"a6466":null,"a6":null,"volume":16}},
+        {"id":95315,"name":"Cargo Blister","values":{"cells":2,"mass":5461.378288704531,"a30":0,"a6466":null,"a6":null,"volume":16}},
+        {"id":95318,"name":"Emergency Generator","values":{"cells":2,"mass":59967.48316943204,"a30":0,"a6466":null,"a6":null,"volume":16}},
+        {"id":95323,"name":"Command Pod","values":{"cells":2,"mass":4958.272705807276,"a30":0.01,"a6466":null,"a6":null,"volume":16}},
+        {"id":95679,"name":"Repeater","values":{"cells":2,"mass":2948.3853896617743,"a30":0.00800000022850151,"a6466":null,"a6":null,"volume":16}},
+        {"id":95767,"name":"Autohelm","values":{"cells":2,"mass":2943.4158350989155,"a30":0.00800000022850151,"a6466":null,"a6":null,"volume":16}},
+        {"id":95988,"name":"Transponder","values":{"cells":2,"mass":8814.880000000001,"a30":0.05,"a6466":null,"a6":5,"volume":16}},
+        {"id":98838,"name":"Hatch","values":{"cells":2,"mass":800,"a30":0,"a6466":null,"a6":null,"volume":16}},
+        {"id":99029,"name":"Cargo Container","values":{"cells":2,"mass":5971.378288704531,"a30":null,"a6466":null,"a6":null,"volume":16}},
+        {"id":95324,"name":"Fuel Bay","values":{"cells":3,"mass":26427.377714805363,"a30":0,"a6466":null,"a6":null,"volume":24}},
+        {"id":99059,"name":"M-Lens Rack","values":{"cells":3,"mass":21365.476892150607,"a30":0.01,"a6466":null,"a6":null,"volume":24}},
+        {"id":99209,"name":"Chemical Ammo Rack","values":{"cells":3,"mass":20931.69998085514,"a30":0.01,"a6466":null,"a6":null,"volume":24}},
+        {"id":99253,"name":"Slug Rack","values":{"cells":3,"mass":21365.476892150607,"a30":0.01,"a6466":null,"a6":null,"volume":24}},
+        {"id":95718,"name":"Gravity Sensor","values":{"cells":4,"mass":199.5,"a30":0.01,"a6466":null,"a6":null,"volume":32}},
+        {"id":98847,"name":"Thermal Detector","values":{"cells":4,"mass":1871.555527275564,"a30":0.01,"a6466":null,"a6":null,"volume":32}},
+        {"id":98872,"name":"Leap Booster","values":{"cells":4,"mass":913.1808091895342,"a30":0.01,"a6466":null,"a6":null,"volume":11.1}},
+        {"id":98873,"name":"Leap Twin Booster","values":{"cells":4,"mass":3012.181820676452,"a30":0.01,"a6466":null,"a6":null,"volume":30.5}},
+        {"id":98996,"name":"D-Reactor","values":{"cells":4,"mass":119934.96633886408,"a30":0,"a6466":null,"a6":null,"volume":32}},
+        {"id":98997,"name":"C-Reactor","values":{"cells":4,"mass":119317.15570453095,"a30":0,"a6466":null,"a6":null,"volume":32}},
+        {"id":99030,"name":"Launch Chute","values":{"cells":4,"mass":19084.906470963626,"a30":0,"a6466":null,"a6":null,"volume":32}},
+        {"id":99420,"name":"Targeting Computer","values":{"cells":4,"mass":10625.53443165284,"a30":0.00800000022850151,"a6466":null,"a6":null,"volume":32}},
+        {"id":95678,"name":"Ion Tube","values":{"cells":5,"mass":1878.0196129546907,"a30":0.01,"a6466":null,"a6":null,"volume":40}},
+        {"id":95759,"name":"Structural Brace","values":{"cells":5,"mass":26018.386413529035,"a30":0,"a6466":null,"a6":null,"volume":40}},
+        {"id":95316,"name":"Section Repair Unit (SRU)","values":{"cells":6,"mass":64175.65601276324,"a30":0.11,"a6466":null,"a6":25.28053624584374,"volume":48}},
+        {"id":95486,"name":"Emergency Processor","values":{"cells":6,"mass":99739.9680153159,"a30":0.00800000022850151,"a6466":0.1,"a6":null,"volume":48}},
+        {"id":95763,"name":"EM Scrambler","values":{"cells":6,"mass":9740.362215954052,"a30":0.075,"a6466":null,"a6":null,"volume":48}},
+        {"id":98999,"name":"Nest","values":{"cells":6,"mass":27876,"a30":0.01,"a6466":null,"a6":null,"volume":48}},
+        {"id":99033,"name":"Nursery","values":{"cells":6,"mass":28275.026368857692,"a30":0.01,"a6466":null,"a6":null,"volume":48}},
+        {"id":99060,"name":"C-Lens Rack","values":{"cells":6,"mass":50301.010114869176,"a30":0.01,"a6466":null,"a6":null,"volume":48}},
+        {"id":95317,"name":"Cutting Laser","values":{"cells":8,"mass":1986.2438062156803,"a30":0.05,"a6466":null,"a6":2.307723763434819,"volume":24.9}},
+        {"id":95503,"name":"Crude Matter Extractor","values":{"cells":8,"mass":2841.30380621568,"a30":0.35,"a6466":null,"a6":17.307928225761145,"volume":24.9}},
+        {"id":95811,"name":"Launching Hold","values":{"cells":8,"mass":114999.77,"a30":null,"a6466":null,"a6":15,"volume":64}},
+        {"id":96039,"name":"Beacon","values":{"cells":8,"mass":25699.51,"a30":0.15,"a6466":null,"a6":100,"volume":64}},
+        {"id":98295,"name":"External Section Repair Unit (ESRU)","values":{"cells":8,"mass":47572.17013534409,"a30":0.11,"a6466":null,"a6":10,"volume":64}},
+        {"id":98848,"name":"Network Relay","values":{"cells":8,"mass":13388.584065156352,"a30":0.05,"a6466":null,"a6":null,"volume":64}},
+        {"id":95302,"name":"Emergency Printer","values":{"cells":9,"mass":40265.50804977665,"a30":0.00800000022850151,"a6466":0.1,"a6":null,"volume":72}},
+        {"id":96055,"name":"Stellar Array","values":{"cells":9,"mass":28954.015355966818,"a30":0,"a6466":null,"a6":null,"volume":72}},
+        {"id":95319,"name":"Leap","values":{"cells":12,"mass":36571.170413529035,"a30":0.01,"a6466":null,"a6":null,"volume":96}},
+        {"id":95320,"name":"Propulsion Engine R10","values":{"cells":12,"mass":65304.0028775924,"a30":0.01,"a6466":null,"a6":null,"volume":96}},
+        {"id":98692,"name":"Docking Clamp","values":{"cells":12,"mass":19875.732367581368,"a30":0.009068349739866257,"a6466":null,"a6":null,"volume":4}},
+        {"id":99419,"name":"Anchor","values":{"cells":12,"mass":70410.81134460753,"a30":0,"a6466":null,"a6":null,"volume":96}},
+        {"id":97517,"name":"Printer","values":{"cells":16,"mass":235150.82361423105,"a30":0.00800000022850151,"a6466":0.2,"a6":null,"volume":128}},
+        {"id":97518,"name":"Matter Processor","values":{"cells":16,"mass":148020.70416081685,"a30":0.00800000022850151,"a6466":null,"a6":null,"volume":128}},
+        {"id":99034,"name":"Displacement Shield","values":{"cells":16,"mass":11009.260622846203,"a30":0.01,"a6466":0.0064,"a6":null,"volume":128}},
+        {"id":99663,"name":"Emergency Assembler","values":{"cells":16,"mass":47898.35302169752,"a30":0.025,"a6466":0.25,"a6":null,"volume":128}},
+        {"id":97359,"name":"Propulsion Engine R25","values":{"cells":24,"mass":83702.14468214665,"a30":0.01,"a6466":null,"a6":null,"volume":192}},
+        {"id":95753,"name":"Stuttergun","values":{"cells":27,"mass":9603.32,"a30":1.65,"a6466":null,"a6":12,"volume":78.5}},
+        {"id":97360,"name":"Propulsion Engine R50","values":{"cells":32,"mass":175843.1941284286,"a30":0.01,"a6466":null,"a6":null,"volume":256}},
+        {"id":98511,"name":"Assembler","values":{"cells":32,"mass":157437.0804850032,"a30":0.05,"a6466":0.5,"a6":null,"volume":256}},
+        {"id":99551,"name":"Quench","values":{"cells":32,"mass":24763.42891129547,"a30":0.2,"a6466":null,"a6":null,"volume":256}},
+        {"id":98662,"name":"Docking Exchange Storage (DES)","values":{"cells":36,"mass":5461.378288704531,"a30":0.01,"a6466":null,"a6":null,"volume":288}},
+        {"id":99201,"name":"Crude Matter Hold","values":{"cells":36,"mass":18216.79045947671,"a30":0,"a6466":null,"a6":null,"volume":288}},
+        {"id":98308,"name":"Cargo Hold","values":{"cells":48,"mass":10040.63586936822,"a30":0,"a6466":null,"a6":null,"volume":384}},
+        {"id":98833,"name":"Ore Hold","values":{"cells":48,"mass":10040.63586936822,"a30":0,"a6466":null,"a6":null,"volume":384}}
+      ]
+    },
+    "system-industry": {
+      "group": "system-industry",
+      "label": "Industry modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [99033],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":99033,"name":"Nursery","values":{"mass":28275.026368857692,"cells":6,"a30":0.01,"volume":48,"a6":null,"a6466":null}},
+        {"id":95302,"name":"Emergency Printer","values":{"mass":40265.50804977665,"cells":9,"a30":0.00800000022850151,"volume":72,"a6":null,"a6466":0.1}},
+        {"id":99663,"name":"Emergency Assembler","values":{"mass":47898.35302169752,"cells":16,"a30":0.025,"volume":128,"a6":null,"a6466":0.25}},
+        {"id":95486,"name":"Emergency Processor","values":{"mass":99739.9680153159,"cells":6,"a30":0.00800000022850151,"volume":48,"a6":null,"a6466":0.1}},
+        {"id":97518,"name":"Matter Processor","values":{"mass":148020.70416081685,"cells":16,"a30":0.00800000022850151,"volume":128,"a6":null,"a6466":null}},
+        {"id":98511,"name":"Assembler","values":{"mass":157437.0804850032,"cells":32,"a30":0.05,"volume":256,"a6":null,"a6466":0.5}},
+        {"id":97517,"name":"Printer","values":{"mass":235150.82361423105,"cells":16,"a30":0.00800000022850151,"volume":128,"a6":null,"a6466":0.2}}
+      ]
+    },
+    "system-turrets": {
+      "group": "system-turrets",
+      "label": "Turrets modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [95317],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":95317,"name":"Cutting Laser","values":{"mass":1986.2438062156803,"cells":8,"a30":0.05,"volume":24.9,"a6":2.307723763434819,"a6466":null}},
+        {"id":95503,"name":"Crude Matter Extractor","values":{"mass":2841.30380621568,"cells":8,"a30":0.35,"volume":24.9,"a6":17.307928225761145,"a6466":null}},
+        {"id":95679,"name":"Repeater","values":{"mass":2948.3853896617743,"cells":2,"a30":0.00800000022850151,"volume":16,"a6":null,"a6466":null}},
+        {"id":95753,"name":"Stuttergun","values":{"mass":9603.32,"cells":27,"a30":1.65,"volume":78.5,"a6":12,"a6466":null}},
+        {"id":98686,"name":"Railgun","values":{"mass":9603.32,"cells":1,"a30":2.61,"volume":8,"a6":30,"a6466":null}},
+        {"id":99420,"name":"Targeting Computer","values":{"mass":10625.53443165284,"cells":4,"a30":0.00800000022850151,"volume":32,"a6":null,"a6466":null}},
+        {"id":99061,"name":"Fire Control Unit","values":{"mass":10644.232471729421,"cells":1,"a30":0.00800000022850151,"volume":8,"a6":null,"a6466":null}},
+        {"id":99209,"name":"Chemical Ammo Rack","values":{"mass":20931.69998085514,"cells":3,"a30":0.01,"volume":24,"a6":null,"a6466":null}},
+        {"id":99059,"name":"M-Lens Rack","values":{"mass":21365.476892150607,"cells":3,"a30":0.01,"volume":24,"a6":null,"a6466":null}},
+        {"id":99253,"name":"Slug Rack","values":{"mass":21365.476892150607,"cells":3,"a30":0.01,"volume":24,"a6":null,"a6466":null}},
+        {"id":98295,"name":"External Section Repair Unit (ESRU)","values":{"mass":47572.17013534409,"cells":8,"a30":0.11,"volume":64,"a6":10,"a6466":null}},
+        {"id":99060,"name":"C-Lens Rack","values":{"mass":50301.010114869176,"cells":6,"a30":0.01,"volume":48,"a6":null,"a6466":null}},
+        {"id":95303,"name":"Handling Room","values":{"mass":54394.5728929164,"cells":2,"a30":0.01,"volume":16,"a6":null,"a6466":null}}
+      ]
+    },
+    "system-storage": {
+      "group": "system-storage",
+      "label": "Storage modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [95315],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":95315,"name":"Cargo Blister","values":{"mass":5461.378288704531,"cells":2,"a30":0,"volume":16,"a6":null,"a6466":null}},
+        {"id":99029,"name":"Cargo Container","values":{"mass":5971.378288704531,"cells":2,"a30":null,"volume":16,"a6":null,"a6466":null}},
+        {"id":98308,"name":"Cargo Hold","values":{"mass":10040.63586936822,"cells":48,"a30":0,"volume":384,"a6":null,"a6466":null}},
+        {"id":98833,"name":"Ore Hold","values":{"mass":10040.63586936822,"cells":48,"a30":0,"volume":384,"a6":null,"a6466":null}},
+        {"id":99201,"name":"Crude Matter Hold","values":{"mass":18216.79045947671,"cells":36,"a30":0,"volume":288,"a6":null,"a6466":null}},
+        {"id":99030,"name":"Launch Chute","values":{"mass":19084.906470963626,"cells":4,"a30":0,"volume":32,"a6":null,"a6466":null}},
+        {"id":95324,"name":"Fuel Bay","values":{"mass":26427.377714805363,"cells":3,"a30":0,"volume":24,"a6":null,"a6466":null}},
+        {"id":95811,"name":"Launching Hold","values":{"mass":114999.77,"cells":8,"a30":null,"volume":64,"a6":15,"a6466":null}}
+      ]
+    },
+    "system-maintenance": {
+      "group": "system-maintenance",
+      "label": "Maintenance modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [95759],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":95759,"name":"Structural Brace","values":{"mass":26018.386413529035,"cells":5,"a30":0,"volume":40,"a6":null,"a6466":null}},
+        {"id":95316,"name":"Section Repair Unit (SRU)","values":{"mass":64175.65601276324,"cells":6,"a30":0.11,"volume":48,"a6":25.28053624584374,"a6466":null}}
+      ]
+    },
+    "system-energy": {
+      "group": "system-energy",
+      "label": "Energy modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [95325],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":95325,"name":"Capacitor","values":{"mass":27478.434888321637,"cells":1,"a30":0,"volume":8,"a6":null,"a6466":null}},
+        {"id":96055,"name":"Stellar Array","values":{"mass":28954.015355966818,"cells":9,"a30":0,"volume":72,"a6":null,"a6466":null}},
+        {"id":95318,"name":"Emergency Generator","values":{"mass":59967.48316943204,"cells":2,"a30":0,"volume":16,"a6":null,"a6466":null}},
+        {"id":98997,"name":"C-Reactor","values":{"mass":119317.15570453095,"cells":4,"a30":0,"volume":32,"a6":null,"a6466":null}},
+        {"id":98996,"name":"D-Reactor","values":{"mass":119934.96633886408,"cells":4,"a30":0,"volume":32,"a6":null,"a6466":null}}
+      ]
+    },
+    "system-propulsion": {
+      "group": "system-propulsion",
+      "label": "Propulsion modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [95326],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":95326,"name":"Thruster","values":{"mass":457.1465766432674,"cells":1,"a30":0.01,"volume":4.7,"a6":null,"a6466":null}},
+        {"id":98872,"name":"Leap Booster","values":{"mass":913.1808091895342,"cells":4,"a30":0.01,"volume":11.1,"a6":null,"a6466":null}},
+        {"id":98873,"name":"Leap Twin Booster","values":{"mass":3012.181820676452,"cells":4,"a30":0.01,"volume":30.5,"a6":null,"a6466":null}},
+        {"id":95319,"name":"Leap","values":{"mass":36571.170413529035,"cells":12,"a30":0.01,"volume":96,"a6":null,"a6466":null}},
+        {"id":95320,"name":"Propulsion Engine R10","values":{"mass":65304.0028775924,"cells":12,"a30":0.01,"volume":96,"a6":null,"a6466":null}},
+        {"id":99419,"name":"Anchor","values":{"mass":70410.81134460753,"cells":12,"a30":0,"volume":96,"a6":null,"a6466":null}},
+        {"id":97359,"name":"Propulsion Engine R25","values":{"mass":83702.14468214665,"cells":24,"a30":0.01,"volume":192,"a6":null,"a6466":null}},
+        {"id":97360,"name":"Propulsion Engine R50","values":{"mass":175843.1941284286,"cells":32,"a30":0.01,"volume":256,"a6":null,"a6466":null}}
+      ]
+    },
+    "system-sensors": {
+      "group": "system-sensors",
+      "label": "Sensors modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [95718],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":95718,"name":"Gravity Sensor","values":{"mass":199.5,"cells":4,"a30":0.01,"volume":32,"a6":null,"a6466":null}},
+        {"id":98670,"name":"Material Analyzer","values":{"mass":1046.5190281820119,"cells":1,"a30":0.23,"volume":25,"a6":5,"a6466":null}},
+        {"id":95322,"name":"Directional Scanner","values":{"mass":1634.7415701340142,"cells":1,"a30":0.025,"volume":8,"a6":10,"a6466":null}},
+        {"id":98847,"name":"Thermal Detector","values":{"mass":1871.555527275564,"cells":4,"a30":0.01,"volume":32,"a6":null,"a6466":null}},
+        {"id":95678,"name":"Ion Tube","values":{"mass":1878.0196129546907,"cells":5,"a30":0.01,"volume":40,"a6":null,"a6466":null}}
+      ]
+    },
+    "system-command": {
+      "group": "system-command",
+      "label": "Command modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [98838],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":98838,"name":"Hatch","values":{"mass":800,"cells":2,"a30":0,"volume":16,"a6":null,"a6466":null}},
+        {"id":95767,"name":"Autohelm","values":{"mass":2943.4158350989155,"cells":2,"a30":0.00800000022850151,"volume":16,"a6":null,"a6466":null}},
+        {"id":95323,"name":"Command Pod","values":{"mass":4958.272705807276,"cells":2,"a30":0.01,"volume":16,"a6":null,"a6466":null}},
+        {"id":98999,"name":"Nest","values":{"mass":27876,"cells":6,"a30":0.01,"volume":48,"a6":null,"a6466":null}}
+      ]
+    },
+    "system-communication": {
+      "group": "system-communication",
+      "label": "Communication modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [99274],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":99274,"name":"CHISTA","values":{"mass":44.78058091895342,"cells":1,"a30":0.01,"volume":8,"a6":null,"a6466":null}},
+        {"id":98849,"name":"Transmitter","values":{"mass":407.59124275686025,"cells":1,"a30":0.01,"volume":8,"a6":null,"a6466":null}},
+        {"id":95988,"name":"Transponder","values":{"mass":8814.880000000001,"cells":2,"a30":0.05,"volume":16,"a6":5,"a6466":null}},
+        {"id":95763,"name":"EM Scrambler","values":{"mass":9740.362215954052,"cells":6,"a30":0.075,"volume":48,"a6":null,"a6466":null}},
+        {"id":98848,"name":"Network Relay","values":{"mass":13388.584065156352,"cells":8,"a30":0.05,"volume":64,"a6":null,"a6466":null}},
+        {"id":96039,"name":"Beacon","values":{"mass":25699.51,"cells":8,"a30":0.15,"volume":64,"a6":100,"a6466":null}}
+      ]
+    },
+    "system-utility": {
+      "group": "system-utility",
+      "label": "Utility modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [98614],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":98614,"name":"Headlight","values":{"mass":200.1797464074053,"cells":1,"a30":0,"volume":8,"a6":null,"a6466":null}},
+        {"id":98613,"name":"Headlight Controller","values":{"mass":722.1584160816849,"cells":1,"a30":0.01,"volume":8,"a6":null,"a6466":null}}
+      ]
+    },
+    "system-docking": {
+      "group": "system-docking",
+      "label": "Docking modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [98662],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":98662,"name":"Docking Exchange Storage (DES)","values":{"mass":5461.378288704531,"cells":36,"a30":0.01,"volume":288,"a6":null,"a6466":null}},
+        {"id":98692,"name":"Docking Clamp","values":{"mass":19875.732367581368,"cells":12,"a30":0.009068349739866257,"volume":4,"a6":null,"a6466":null}}
+      ]
+    },
+    "system-cosmetic": {
+      "group": "system-cosmetic",
+      "label": "Cosmetic modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [98871,99223,99224],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":98871,"name":"Projector: Skull","values":{"mass":75.70380753720015,"cells":1,"a30":0,"volume":8,"a6":null,"a6466":null}},
+        {"id":99223,"name":"Projector: Horns","values":{"mass":75.70380753720015,"cells":1,"a30":0,"volume":8,"a6":null,"a6466":null}},
+        {"id":99224,"name":"Projector: Wings","values":{"mass":75.70380753720015,"cells":1,"a30":0,"volume":8,"a6":null,"a6466":null}}
+      ]
+    },
+    "system-defense": {
+      "group": "system-defense",
+      "label": "Defense modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [99034],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [{"id":99034,"name":"Displacement Shield","values":{"mass":11009.260622846203,"cells":16,"a30":0.01,"volume":128,"a6":null,"a6466":0.0064}}]
+    },
+    "system-navigation": {
+      "group": "system-navigation",
+      "label": "Navigation modules",
+      "basis": "blend",
+      "sort": "mass",
+      "order": "min",
+      "leaders": [99221],
+      "advice": "This is a catalogue system. Check the job, placement side and links of each candidate before substituting it.",
+      "columns": [
+        {"key":"mass","label":"Mass · kg"},
+        {"key":"cells","label":"Cells"},
+        {"key":"a30","label":"Online MW"},
+        {"key":"volume","label":"Packed m³"},
+        {"key":"a6","label":"Activation MJ"},
+        {"key":"a6466","label":"Active MW"}
+      ],
+      "rows": [
+        {"id":99221,"name":"Cast Torch","values":{"mass":1059.1587622846205,"cells":1,"a30":0.01,"volume":8,"a6":null,"a6466":null}},
+        {"id":99418,"name":"Locus","values":{"mass":4421.737091895342,"cells":1,"a30":0,"volume":8,"a6":null,"a6466":5}},
+        {"id":99222,"name":"Torchlighter","values":{"mass":5340.481924058711,"cells":1,"a30":0.01,"volume":8,"a6":null,"a6466":null}},
+        {"id":99464,"name":"Torch Ejector","values":{"mass":13216.822321633696,"cells":1,"a30":0,"volume":8,"a6":null,"a6466":null}},
+        {"id":99551,"name":"Quench","values":{"mass":24763.42891129547,"cells":32,"a30":0.2,"volume":256,"a6":null,"a6466":null}}
+      ]
+    }
+  },
+  "milestones": [
+    ["Survive","Rebuild the workshop",[95302,95486,95318,95324,95325],"Keep one working producer, a compatible fuel supply and charge to start a job."],
+    ["Survive","See and protect the ship",[95322,95718,99034,95316],"Check sensor links, shield state and enough room to repair after lowering it."],
+    ["Survive","Close the rock loop",[95317,95303,95639,99200],"Cut a sample, refine it and manufacture the next consumable."],
+    ["Expand","Make room for expansion",[99663,98357,99409],"Check a contiguous block for the next machine and subtree headroom. Reuse a suitable hull."],
+    ["Expand","Reach full assembly",[98511,98213,99446],"Complete a full Assembler job, then prove the larger machine can start."],
+    ["Expand","Secure the power line",[98996,98667,99551],"Demonstrate a restart from available fuel and measure heat under sustained load."],
+    ["Specialize","Open advanced printing",[97517,98180,98687],"Stock a chamber or a replacement round from a working Printer."],
+    ["Specialize","Scale processing",[97518,98833,98670],"Compare two production windows with the same feedstock. Count collection and output space."],
+    ["Specialize","Complete the crude chain",[95503,99060,99201,98666,98997],"Secure a C-Lens, extract a qualifying sample and keep a fuel reserve."],
+    ["Specialize","Provide independent repairs",[98295,98325,95316],"Prove both equipment and replenishment for the role you chose."],
+    ["Sustain","Open an exchange",[98662,98848,98849,98692],"Verify actual docking, access, delivery and withdrawal."],
+    ["Sustain","Replace a Shell",[99033,98999,91969],"Verify frame supply and the recovery destination before trusting a spare."],
+    ["Sustain","Supply the next expedition",[99221,99222,99464,98873],"Verify return energy, fuel and navigation."],
+    ["Sustain","Pass a repeatable output test",[98511,97517,97518],"Complete three back-to-back baskets with no missing component or power trip."],
+    ["Sustain","Recover from a lost producer",[95302,99663,98511],"Keep an independent working producer or supplier able to rebuild the lost one."]
+  ],
+  "scenarios": {
+    "starter": [
+      "Starter refit",
+      {"95322":1,"95718":1,"98872":2,"99034":1},
+      {"routes":{"96697":158,"96703":158,"96710":158,"96713":158,"98376":158},"choices":{"69:0":96710,"301:0":96710,"343:2":96713}},
+      "Use Debris coproducts together. Add five qualifying Brine and confirm the actual Silica gate. Skip equipment already working."
+    ],
+    "salvage": [
+      "Emergency Assembler from Debris",
+      {"99663":1},
+      {"routes":{"96697":158,"96703":158,"96710":158,"96713":158,"98376":158},"choices":{"69:0":96710,"301:0":96710,"343:2":96713}},
+      "One possible route using Nickel-iron plates and girders. Compare a standard refined bill and a salvage line."
+    ],
+    "assembler": [
+      "Outpost Assembler",
+      {"98511":1},
+      {},
+      "Feed a working Emergency Assembler and supply the larger machine. Install it before commissioning other heavy equipment."
+    ],
+    "refinery": [
+      "Refinery replenishment",
+      {"96703":18000,"96710":30000,"96713":25000},
+      {"mode":"ore"},
+      "Top up Copper, Silica and Nickel-iron. Inspect raw supply and the coproducts remaining at the refinery."
+    ],
+    "rift": [
+      "Rift fuel delivery",
+      {"83839":500,"98666":30000,"99483":5},
+      {"mode":"ore"},
+      "One crude grade feeds three products. Deliver the fuel and verify Brine and C-Salt separately."
+    ],
+    "patrol": [
+      "Patrol replenishment",
+      {"82128":50,"98325":4,"98687":50,"99200":100},
+      {},
+      "Resupply a deployed group with two ammunition families, coolant and repair charges. A single weapon cannot use every round."
+    ],
+    "industry": ["Full industrial line",{"97517":1,"97518":1,"98511":1},{},"Build missing producers in order. A newly made facility is installed for subsequent work."],
+    "engine": ["R50 propulsion upgrade",{"97360":1},{},"The full Assembler makes the engine. Its chamber needs a Printer. Secure Catalytic Dust before committing."],
+    "rail": [
+      "Railgun and 50 slugs",
+      {"95303":1,"98686":1,"98687":50,"99253":1},
+      {},
+      "A gun and its supply chain have different gates. Add charge, reactor, fuel and cooling as the hull requires."
+    ],
+    "shell": ["Replacement body line",{"91969":1,"98999":1,"99033":1},{},"Reserve the frame source and verify the actual recovery conditions."],
+    "refuel": [
+      "Crude chain and shield",
+      {"98666":20000,"98997":1,"99034":1},
+      {"mode":"ore"},
+      "One high-grade sample feeds multiple outputs. Recheck how non-locality, parity and tank capacity affect the batch."
+    ],
+    "basket": [
+      "Hourly factory basket",
+      {"83896":2,"97360":1,"98687":50},
+      {},
+      "One R50, two Gravionite lenses and 50 slugs. Compare steady workloads to an hour. Secure specialist inputs outside the line."
+    ]
+  },
+  "notes": {
+    "77518": "External supply gate. Verify a local stash, salvage offer or trade. No linked production path or reliable current drop location was established.",
+    "78416": "External supply gate. Verify a local stash, salvage offer or trade. No linked production path or reliable current drop location was established.",
+    "78417": "External supply gate. Verify a local stash, salvage offer or trade. No linked production path or reliable current drop location was established.",
+    "78420": "External supply gate. Verify a local stash, salvage offer or trade. No linked production path or reliable current drop location was established.",
+    "78421": "External supply gate. Verify a local stash, salvage offer or trade. No linked production path or reliable current drop location was established.",
+    "82128": "This goes in the Stuttergun chain. A Railgun Slug is a different charge.",
+    "83818": "Keep Fossilized Exotronics for job 130 if you need Control Frames. Confirm a supply before assigning the lane.",
+    "83839": "Ancient Shell requires at least 0.85 non-locality. Inspect the C-Salt stack in the job preview before reserving material.",
+    "83891": "External supply gate. Verify a local stash, salvage offer or trade. No linked production path or reliable current drop location was established.",
+    "83892": "External supply gate. Verify a local stash, salvage offer or trade. No linked production path or reliable current drop location was established.",
+    "83893": "External supply gate. Verify a local stash, salvage offer or trade. No linked production path or reliable current drop location was established.",
+    "83894": "External supply gate. Verify a local stash, salvage offer or trade. No linked production path or reliable current drop location was established.",
+    "83895": "Shortest beam tick multiplier among the four doped M-Lenses at the reference point. Check capacitor consumption and wear over an equal interval.",
+    "83896": "Lowest volatility damage and chance among the reference doped M-Lenses. Compare useful material delivered per lens and per trip.",
+    "83897": "Compare thermal damage and tick multiplier together. A shorter tick changes energy and wear events per unit time.",
+    "83898": "Highest thermal damage and yield multiplier among the reference doped M-Lenses. Test the same target and batch duration before choosing by output.",
+    "83899": "All three engines consume this input. No linked production or verified drop source in this snapshot. Confirm a stack or trade before budgeting an engine change.",
+    "88564": "External supply gate. Verify a local stash, salvage offer or trade. No linked production path or reliable current drop location was established.",
+    "91715": "A storage record in the catalogue. Verify access and installation. It has no production link in this snapshot.",
+    "91997": "External supply gate. Verify a local stash, salvage offer or trade. No linked production path or reliable current drop location was established.",
+    "95302": "Check for a working printer before salvaging the last one. The full Printer alone cannot make an Emergency Assembler.",
+    "95303": "Allow one room for every pair of compatible tools. Give each ammunition or lens family its own feed. Group only tools you intend to activate together.",
+    "95315": "A 12.3 m³ pocket works for small supplies. Check the largest indivisible item before treating several pockets as a hold.",
+    "95316": "Keep an internal repair path on independent ships. Compare the actual repair against charge use and incoming damage. A repair cannot fix an overloaded branch.",
+    "95317": "Match the lens family and bring Coolant. The beam preview can extend to 1.2 times the range attribute. Check actual extraction and wear on the same rock.",
+    "95318": "The emergency unit fits in two cells. Its rated output and its unfuelled ceiling are different. Test startup after each added load.",
+    "95319": "Test Leap with enough available charge and a safe stopping path. Two output links bound the booster count.",
+    "95320": "Two thruster outputs in a compact drive make this a field starting point. A stationary site can omit the drive and use an Anchor.",
+    "95322": "Pair the scanner with a Gravity Sensor. Test a real contact before deciding whether more detector types will help.",
+    "95323": "Reserve a root position and a route through the Hatch. Confirm the link to a Nest where recovery is part of the mission.",
+    "95324": "Allocate each bay to one fuel type. With two reactor families, keep both supplies separately available.",
+    "95325": "Use buffers to cover short activations. Add the maintenance drain and check actual recharge between bursts before ordering more.",
+    "95326": "Each Thruster spends an exterior position and an engine link. Fit and test the drive as a set before trading away room for a weapon or extractor.",
+    "95486": "Start with Debris for frames, organics and three other materials. You can keep this machine while adding the full Processor.",
+    "95503": "A C-Lens supply is a separate acquisition problem. Check rack, compatible Handling Room, storage, charge, coolant and rift grade before departure.",
+    "95678": "Fit for sensitivity to EM signatures. Use the Thermal Detector for heat signatures. Both compete for Gravity Sensor links.",
+    "95679": "Adds a weapon auto-fire option. Verify its controls, ammunition and stop conditions with the intended weapon group.",
+    "95718": "Match a Directional Scanner for active scans. Count detector outputs separately from the incoming scanner port.",
+    "95753": "Use compatible chemical rounds. Railgun Slug and Slug Round feed different weapons.",
+    "95759": "Use on a section whose integrity needs reinforcement. Check subtree mass and load capacity independently.",
+    "95763": "Reduces EM signature when powered. Check remaining thermal and gravity exposure before relying on it for scouting.",
+    "95767": "Adds automatic approach. Validate braking and clearance with this hull loaded, especially on a hauler.",
+    "95811": "Pair with a Launch Chute. Verify that the intended object can be loaded and deployed before using this as a heat-management tool.",
+    "95988": "Use for identification. The broadcast adds signature. Consider whether the site should be advertising at all.",
+    "96039": "Requires a compatible Transponder feed for the broadcast chain. Confirm the station-keeping behavior and code before using it at a private site.",
+    "96055": "The industry guide describes a D-Fuel supply under suitable stellar exposure. Leave room for cargo and transfer it to a Fuel Bay.",
+    "97359": "Four thruster outputs and 24 cells make this a useful intermediate upgrade. Compare loaded return time against R10 and R50 on the same route.",
+    "97360": "Six outputs and 32 cells. Plan the R50 Chamber on a Printer and the engine on an Assembler. Confirm Catalytic Dust, power, fuel and exterior space first.",
+    "97517": "Print the chamber here, then assemble the engine elsewhere. The Printer also unlocks advanced lenses and ammunition.",
+    "97518": "The larger cap cuts the number of rock jobs in half for multiples of 50. Recipes 133 and 134 add two stack sources.",
+    "98180": "A full Printer makes this chamber. Ship it to the Assembler along with the remaining engine inputs.",
+    "98214": "The plate recipe produces 150 per run. Reuse leftovers across jobs. A lighter plate can change the mass of an entire section.",
+    "98295": "A repair tender needs Focused Repair Charges, a Handling Room and access to its target. Verify the effective repair and reach before promising recovery.",
+    "98308": "The 349.8 m³ general hold is the main freight choice here. A packed spare is 384 m³. Plan local fitting or a verified larger transfer path for replacements.",
+    "98376": "Reserve Fossilized Exotronics for a Shell first if needed. Logic Dies provide another path to Control Frames.",
+    "98511": "This is the production fork. It builds a Printer, Matter Processor and Nursery. Add the branch your next shipment requires.",
+    "98613": "Reserve the controller output for a compatible Headlight. Evaluate the exterior slot cost alongside mining and defense.",
+    "98614": "Requires exterior space and a Headlight Controller for the linked setup. Confirm orientation in the preview.",
+    "98662": "Model the 260.1 m³ exchange buffer separately from general freight. Confirm operation and transfer permissions, power and a withdrawal path before stocking it.",
+    "98666": "Start with recipe 298. Recipe 299 takes C-Fuel as its own input. Use the single-job preview to inspect that grade conversion.",
+    "98667": "Recipe 300 is the direct manufacturing route. The official industry guide also describes stellar production from an array. Confirm exposure and cargo collection.",
+    "98670": "Use at the resource site to check material quality. Validate usable distance and read the actual stack again before committing to a grade-sensitive job.",
+    "98686": "The Emergency Assembler can build this gun. The full Printer makes the slugs. Obtain ammunition and budget the 2.61 MW online draw before mounting it.",
+    "98687": "This goes in the Railgun chain. A Slug Round is a different charge.",
+    "98692": "Reserve an accessible section port for the Docking Clamp. Confirm the face and keep a clear approach.",
+    "98833": "A specialized 352.9 m³ hold works for ore traffic. A general Cargo Hold is close in nominal volume and more flexible. Verify the actual item restriction.",
+    "98838": "Provide an accessible Hatch and a Command Pod link at each end of a planned Shell transfer. Confirm both permissions and destination availability.",
+    "98847": "Adds thermal sensitivity through a Gravity Sensor. Check the material chain for Coolant Gel and confirm an appropriate signal in the field.",
+    "98848": "Pair a Transmitter with the Network Relay. A connection or a trade lead alone does not put a lens in a rack.",
+    "98849": "Budget the exterior position and connect a Relay. Verify network service at the chosen site before relying on it for trade.",
+    "98871": "A cosmetic exterior choice. Reserve flight, docking and mission-critical exterior positions before spending the slot.",
+    "98872": "The single booster is lighter than the twin. Count Leap links and exterior slots before ordering a pair.",
+    "98873": "The twin offers the higher listed boost in the same cell count as the single. Budget mass, power, exterior room and Leap support.",
+    "98996": "Feed this reactor with D-Fuel. The full Printer is not a prerequisite for every fuel route. Check available output on a hot hull.",
+    "98997": "The largest listed generator requires C-Fuel and depends on its quality. Do not use the rated number as a continuous guarantee.",
+    "98999": "Install a Nest where a replacement Shell should actually be available. Confirm the Command Pod link, a finished body and recovery eligibility.",
+    "99014": "Look for cuttable wreckage. Ten Debris feed one run of 158. Keep the coproducts for the next stage.",
+    "99020": "Check existing salvage, wreck access or a trade offer. Confirm the available count before scheduling a batch.",
+    "99029": "Adds a 12.3 m³ general pocket on the exterior. It can relieve interior packing pressure at the cost of a shared exterior position.",
+    "99030": "Link the Launching Hold and test clearance. Confirm what is in the hold before operating the chute.",
+    "99033": "The five Shell recipes require different frames. Reserve Fossilized Exotronics for a Blank Shell before consuming all of them for Control Frames.",
+    "99034": "Check the Brine grade and the 4 × 1 × 4 interior space. Non-locality has no demonstrated direct bridge to shield strength. Check the actual state before attempting fire or repair.",
+    "99059": "Use a separate compatible room per lens chain. Verify the current linking feature and available ports.",
+    "99060": "Pair with a dedicated Handling Room for the Crude Matter Extractor. Source a compatible C-Lens and verify its condition before departure.",
+    "99061": "Groups up to two Handling Rooms. Verify which weapons will activate together and whether the power and charge pools can support the group.",
+    "99200": "Stock the consumable close to the vessel that spends it. Verify actual consumption in a representative work cycle.",
+    "99201": "Keep crude separate from ore and general freight. Budget 262.4 m³ per dedicated hold and confirm that different grades remain identifiable.",
+    "99209": "Use with chemical rounds for the Stuttergun. Reserve the Slug Rack for Railgun Slugs.",
+    "99221": "Treat the Torch as one part of a route. Verify Torchlighter, direction, destination, exposure and a recovery plan before counting the trip as possible.",
+    "99222": "Pair the Torchlighter with the Cast Torch. Verify aim, range and the destination state on the actual route.",
+    "99223": "A cosmetic exterior choice. Reserve flight, docking and mission-critical exterior positions before spending the slot.",
+    "99224": "A cosmetic exterior choice. Reserve flight, docking and mission-critical exterior positions before spending the slot.",
+    "99253": "Feeds Railgun Slugs to compatible Handling Rooms. A Slug Round belongs to the chemical ammunition family instead.",
+    "99274": "Verify the service controls and current availability before allocating an exterior slot.",
+    "99282": "This planner has no working producer for Shelter. Verify its equipment and permissions in person.",
+    "99388": "Recovery uses a reference sample of age 85, texture 75 and band 50. Read your own tank and job preview before reserving material.",
+    "99418": "Receiver for casts. Confirm the origin, destination and arrival clearance on both ends of the route.",
+    "99419": "The base online term is zero. Budget the mass-dependent anchor term separately and confirm actual braking, power and holding state before leaving a facility.",
+    "99420": "Link one Fire Control Unit to the tracking computer. Tracking support alone cannot establish hit chance or applied damage.",
+    "99446": "Use the actual downstream density, strength, toughness and thermal checks. Making a Girder is only the first test.",
+    "99464": "Prepare a temporary cast route and check the Torch supply before relying on it. An Emergency Assembler can produce the Ejector.",
+    "99483": "For a shield require parity 1 and non-locality at least 0.44. Use recipe 298 and inspect both the grade and resulting quantity.",
+    "99551": "Compare heat rejection with your measured temperature trend and ambient load. A warm hull may continue warming in shade.",
+    "99663": "Stop here for a Torch Ejector or Railgun if ammunition is already covered. Keep it until a full Assembler can take over."
+  },
+  "references": [
+    [
+      "Industry guide",
+      "https://support.evefrontier.com/hc/en-us/articles/32878715858076-Industry-in-EVE-Frontier-From-Raw-Rock-to-Living-Infrastructure",
+      "CCP, 28 Dec 2026. Cross-check for the four production stages, fuel families and approximate lens behavior."
+    ],
+    [
+      "Digital Chemistry",
+      "https://support.evefrontier.com/hc/en-us/articles/32032771946012-Digital-Chemistry-How-Materials-Shape-What-You-Build",
+      "CCP, 28 Dec 2026. Schemas accept material traits. Check the projected result before manufacturing."
+    ],
+    [
+      "Assembly construction",
+      "https://support.evefrontier.com/hc/en-us/articles/32875749939100-Modular-Building-Assembly-Management-Designing-Your-Vessel",
+      "CCP. Section design, material-dependent load ratings and the shared exterior limit."
+    ]
+  ]
+}

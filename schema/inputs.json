@@ -1,0 +1,675 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frontier Progression · Cycle 8 inputs",
+  "description": "Use the appropriate named definition for strict validation. The engine verifies catalogue IDs, whole units, grades, location references and producer compatibility.",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/order"
+    },
+    {
+      "$ref": "#/$defs/network"
+    },
+    {
+      "$ref": "#/$defs/profile"
+    },
+    {
+      "$ref": "#/$defs/plan"
+    },
+    {
+      "$ref": "#/$defs/heat"
+    },
+    {
+      "$ref": "#/$defs/orders"
+    }
+  ],
+  "$defs": {
+    "counts": {
+      "type": "object",
+      "patternProperties": {
+        "^[1-9][0-9]*$": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000
+        }
+      },
+      "additionalProperties": false
+    },
+    "fitted": {
+      "type": "object",
+      "patternProperties": {
+        "^[1-9][0-9]*$": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        }
+      },
+      "additionalProperties": false
+    },
+    "facilities": {
+      "type": "object",
+      "patternProperties": {
+        "^(95302|95486|99663|98511|97517|97518|99033)$": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        }
+      },
+      "additionalProperties": false
+    },
+    "bays": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 100000000
+      },
+      "maxItems": 200
+    },
+    "targets": {
+      "type": "object",
+      "patternProperties": {
+        "^[1-9][0-9]*$": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "hours": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100000
+    },
+    "headers": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "cycle": {
+          "const": 8
+        },
+        "build": {
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "ore",
+            "refined"
+          ]
+        },
+        "profile": {
+          "enum": [
+            "balanced",
+            "inventory",
+            "light"
+          ]
+        },
+        "points": {
+          "type": "object",
+          "patternProperties": {
+            "^[1-9][0-9]*$": {
+              "type": "object",
+              "patternProperties": {
+                "^[1-9][0-9]*$": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "choices": {
+          "type": "object",
+          "patternProperties": {
+            "^[1-9][0-9]*:[0-9]+$": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "routes": {
+          "type": "object",
+          "patternProperties": {
+            "^[1-9][0-9]*$": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "producers": {
+          "type": "object",
+          "patternProperties": {
+            "^[1-9][0-9]*$": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "overhead": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "stock": {
+          "$ref": "#/$defs/counts"
+        },
+        "facilities": {
+          "$ref": "#/$defs/facilities"
+        },
+        "fitted": {
+          "$ref": "#/$defs/fitted"
+        },
+        "bays": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/bays"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "done": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 14
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "stock"
+          ]
+        },
+        {
+          "required": [
+            "facilities"
+          ]
+        },
+        {
+          "required": [
+            "fitted"
+          ]
+        },
+        {
+          "required": [
+            "bays"
+          ]
+        }
+      ]
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "cycle": {
+          "const": 8
+        },
+        "build": {
+          "type": "integer"
+        },
+        "stock": {
+          "$ref": "#/$defs/counts"
+        },
+        "facilities": {
+          "$ref": "#/$defs/facilities"
+        },
+        "fitted": {
+          "$ref": "#/$defs/fitted"
+        },
+        "bays": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/bays"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mode": {
+          "enum": [
+            "ore",
+            "refined"
+          ]
+        },
+        "profile": {
+          "enum": [
+            "balanced",
+            "inventory",
+            "light"
+          ]
+        },
+        "points": {
+          "type": "object",
+          "patternProperties": {
+            "^[1-9][0-9]*$": {
+              "type": "object",
+              "patternProperties": {
+                "^[1-9][0-9]*$": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "choices": {
+          "type": "object",
+          "patternProperties": {
+            "^[1-9][0-9]*:[0-9]+$": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "routes": {
+          "type": "object",
+          "patternProperties": {
+            "^[1-9][0-9]*$": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "producers": {
+          "type": "object",
+          "patternProperties": {
+            "^[1-9][0-9]*$": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "overhead": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400
+        },
+        "targets": {
+          "$ref": "#/$defs/targets"
+        },
+        "hours": {
+          "$ref": "#/$defs/hours"
+        },
+        "install": {
+          "type": "boolean"
+        },
+        "bootstrap": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "heat": {
+      "type": "object",
+      "properties": {
+        "mass": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000000000000.0
+        },
+        "capacity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000000000000.0
+        },
+        "conductance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000000000000.0
+        },
+        "ambient": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000000000.0
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000000000.0
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000000000.0
+        },
+        "heat": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000000000.0
+        },
+        "quench": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000000000.0
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000000000.0
+        }
+      },
+      "required": [
+        "mass"
+      ],
+      "additionalProperties": false
+    },
+    "site": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "role": {
+          "enum": [
+            "combat",
+            "expedition",
+            "explorer",
+            "factory",
+            "fuel",
+            "hauler",
+            "industry",
+            "mining",
+            "printworks",
+            "refinery",
+            "rift",
+            "settlement",
+            "storage",
+            "support",
+            "yard",
+            "custom"
+          ]
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "online": {
+          "type": "boolean"
+        },
+        "receive": {
+          "type": "boolean"
+        },
+        "send": {
+          "type": "boolean"
+        },
+        "stationary": {
+          "type": "boolean"
+        },
+        "stock": {
+          "$ref": "#/$defs/counts"
+        },
+        "facilities": {
+          "$ref": "#/$defs/facilities"
+        },
+        "fitted": {
+          "$ref": "#/$defs/fitted"
+        },
+        "bays": {
+          "$ref": "#/$defs/bays"
+        },
+        "reserve": {
+          "$ref": "#/$defs/counts"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "zone",
+        "role",
+        "level",
+        "online",
+        "send",
+        "receive"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "role": {
+            "const": "custom"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "facilities",
+          "bays"
+        ]
+      }
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "enum": [
+            "field",
+            "outpost",
+            "deep",
+            "resilient",
+            "custom"
+          ]
+        },
+        "sites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/site"
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "carrier": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+        },
+        "ore": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+        },
+        "crude": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+        },
+        "destination": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+        },
+        "localSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 864000
+        },
+        "remoteSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 864000
+        },
+        "staged": {
+          "type": "boolean"
+        },
+        "assign": {
+          "type": "object",
+          "patternProperties": {
+            "^[1-9][0-9]*$": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "blocked": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "haulers": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,31}>[a-z][a-z0-9_-]{0,31}$": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "tripSeconds": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,31}>[a-z][a-z0-9_-]{0,31}$": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 864000
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "sites",
+        "source",
+        "ore",
+        "crude",
+        "carrier",
+        "destination",
+        "localSeconds",
+        "remoteSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "order": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "cycle": {
+          "const": 8
+        },
+        "build": {
+          "type": "integer"
+        },
+        "network": {
+          "$ref": "#/$defs/network"
+        },
+        "targets": {
+          "$ref": "#/$defs/targets"
+        },
+        "config": {
+          "$ref": "#/$defs/policy"
+        },
+        "hours": {
+          "$ref": "#/$defs/hours"
+        },
+        "orders": {
+          "$ref": "#/$defs/orders"
+        }
+      },
+      "required": [
+        "network"
+      ],
+      "additionalProperties": false
+    },
+    "orders": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "destination": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "release": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31536000
+          },
+          "due": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 31536000
+          },
+          "targets": {
+            "$ref": "#/$defs/targets"
+          },
+          "config": {
+            "$ref": "#/$defs/policy"
+          }
+        },
+        "required": [
+          "destination",
+          "targets"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

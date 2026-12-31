@@ -1,0 +1,160 @@
+{
+  "network": {
+    "preset": "deep",
+    "sites": [
+      {
+        "id": "depot",
+        "name": "Stores",
+        "role": "storage",
+        "level": 2,
+        "zone": "safe",
+        "online": true,
+        "send": true,
+        "receive": true,
+        "stock": {},
+        "reserve": {}
+      },
+      {
+        "id": "mill",
+        "name": "Refinery",
+        "role": "refinery",
+        "level": 2,
+        "zone": "safe",
+        "online": true,
+        "send": true,
+        "receive": true,
+        "stock": {},
+        "reserve": {}
+      },
+      {
+        "id": "print",
+        "name": "Printworks",
+        "role": "printworks",
+        "level": 2,
+        "zone": "safe",
+        "online": true,
+        "send": true,
+        "receive": true,
+        "stock": {},
+        "reserve": {}
+      },
+      {
+        "id": "yard",
+        "name": "Shipyard",
+        "role": "yard",
+        "level": 2,
+        "zone": "safe",
+        "online": true,
+        "send": true,
+        "receive": true,
+        "stock": {},
+        "reserve": {}
+      },
+      {
+        "id": "fuel",
+        "name": "Fuel works",
+        "role": "fuel",
+        "level": 2,
+        "zone": "safe",
+        "online": true,
+        "send": true,
+        "receive": true,
+        "stock": {},
+        "reserve": {}
+      },
+      {
+        "id": "home",
+        "name": "Recovery",
+        "role": "settlement",
+        "level": 2,
+        "zone": "safe",
+        "online": true,
+        "send": true,
+        "receive": true,
+        "stock": {},
+        "reserve": {}
+      },
+      {
+        "id": "miner",
+        "name": "Rock miner",
+        "role": "mining",
+        "level": 2,
+        "zone": "belt",
+        "online": true,
+        "send": true,
+        "receive": true,
+        "stock": {},
+        "reserve": {}
+      },
+      {
+        "id": "rift",
+        "name": "Rift crew",
+        "role": "rift",
+        "level": 2,
+        "zone": "rift",
+        "online": true,
+        "send": true,
+        "receive": true,
+        "stock": {},
+        "reserve": {}
+      },
+      {
+        "id": "haul",
+        "name": "Freight",
+        "role": "hauler",
+        "level": 2,
+        "zone": "safe",
+        "online": true,
+        "send": true,
+        "receive": true,
+        "stock": {},
+        "reserve": {}
+      },
+      {
+        "id": "patrol",
+        "name": "Patrol",
+        "role": "combat",
+        "level": 2,
+        "zone": "range",
+        "online": true,
+        "send": true,
+        "receive": true,
+        "stock": {},
+        "reserve": {}
+      },
+      {
+        "id": "scout",
+        "name": "Deep scout",
+        "role": "explorer",
+        "level": 2,
+        "zone": "range",
+        "online": true,
+        "send": true,
+        "receive": true,
+        "stock": {},
+        "reserve": {}
+      }
+    ],
+    "carrier": "haul",
+    "source": "depot",
+    "ore": "miner",
+    "crude": "rift",
+    "destination": "yard",
+    "localSeconds": 45,
+    "remoteSeconds": 600,
+    "staged": true,
+    "blocked": [],
+    "assign": {},
+    "haulers": {},
+    "tripSeconds": {}
+  },
+  "targets": {
+    "83896": 2,
+    "97360": 1,
+    "98687": 50
+  },
+  "config": {
+    "mode": "ore"
+  },
+  "hours": 1
+}

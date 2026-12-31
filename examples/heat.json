@@ -1,0 +1,9 @@
+{
+  "mass": 2000000,
+  "start": 700,
+  "ambient": 295,
+  "heat": 60000,
+  "quench": 1,
+  "seconds": 90,
+  "threshold": 500
+}

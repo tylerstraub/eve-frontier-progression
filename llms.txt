@@ -1,0 +1,12 @@
+# Frontier Progression
+
+> Unofficial EVE Frontier Cycle 8 reference for fleet expansion, modular builds and production planning.
+
+- [Read the manifest first](https://tylerstraub.github.io/eve-frontier-progression/agent.json). It lists the current snapshot, file schemas, URLs and hashes.
+- [Agent guide](https://tylerstraub.github.io/eve-frontier-progression/docs/AGENT.md) for queries and interpretation.
+- [Expansion playbook](https://tylerstraub.github.io/eve-frontier-progression/docs/PLAYBOOK.md) for decisions.
+- [Method](https://tylerstraub.github.io/eve-frontier-progression/docs/METHOD.md) for assumptions and exclusions.
+- [Offline data and CLI](https://github.com/tylerstraub/eve-frontier-progression/releases/download/v1.0.0/frontier-progression-agents.zip) for local calculation and SQLite.
+
+Use one site per assembly. The example roster is hypothetical. Distinguish access, throughput, freight and loss recovery.
+Reference grades hold output properties fixed. Recheck all fits, actual grades and permissions in game.

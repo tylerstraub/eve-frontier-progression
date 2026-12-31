@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Engine for the yard",
+    "destination": "yard",
+    "release": 0,
+    "due": null,
+    "targets": {
+      "97360": 1
+    },
+    "config": {
+      "mode": "ore"
+    }
+  },
+  {
+    "label": "Lenses for the miner",
+    "destination": "miner",
+    "release": 0,
+    "due": null,
+    "targets": {
+      "83896": 2
+    },
+    "config": {
+      "mode": "ore"
+    }
+  },
+  {
+    "label": "Patrol ammunition",
+    "destination": "patrol",
+    "release": 0,
+    "due": null,
+    "targets": {
+      "98687": 50
+    },
+    "config": {
+      "mode": "ore"
+    }
+  }
+]
